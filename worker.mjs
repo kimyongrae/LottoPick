@@ -10,6 +10,9 @@ export default {
       "/assets/clover.svg", "/assets/fflate.min.js", "/assets/PretendardVariable.woff2",
       "/assets/Pretendard-LICENSE.txt", "/assets/fflate-LICENSE.txt"];
     if (!allowed.includes(path)) return new Response("Not Found", { status: 404 });
-    return fetch(SOURCE + "/dist" + path, { method: request.method });
+    const response = await fetch(SOURCE + "/dist" + path, { method: request.method });
+    const headers = new Headers(response.headers);
+    if (path === "/index.html") headers.set("Content-Type", "text/html; charset=utf-8");
+    return new Response(response.body, { status: response.status, headers });
   }
 };
