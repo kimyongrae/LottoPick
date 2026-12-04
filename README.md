@@ -1,0 +1,13 @@
+# 로또픽
+
+한국 로또 6/45 번호 생성기, 회차별 결과 조회, 내 번호 대조를 제공하는 한국어·영어 정적 사이트입니다.
+
+## 페이지와 배포
+
+`site/content.mjs`에 기능별 경로와 두 언어의 문구가 있습니다. `npm run build`를 실행하면 같은 목록으로 각 페이지의 HTML, 언어 간 링크, 대표 주소와 `dist/sitemap.xml`을 생성합니다. `dist`는 정적 호스팅에 바로 올릴 수 있습니다. Cloudflare CLI가 설치되고 인증된 환경에서는 `npm run deploy`가 빌드한 뒤 정적 파일을 배포합니다.
+
+## 검색과 방문 분석
+
+Google Search Console에서 도메인 속성은 DNS로 인증할 수 있습니다. URL 접두어 속성의 HTML 태그 인증을 사용한다면 빌드 환경 변수 `GOOGLE_SITE_VERIFICATION`에 Google이 발급한 인증 태그의 content 값을 설정하세요. 이후 배포에도 같은 값을 유지합니다. 소유권을 확인한 속성에 `https://lottopick.dayrvia.com/sitemap.xml`을 제출하면 됩니다.
+
+검색어·국가·페이지별 노출과 클릭은 Search Console에서 확인합니다. 페이지별 방문과 성능은 운영 도메인에 연결된 Cloudflare Web Analytics에서 확인합니다. 입력한 복권 번호는 분석 이벤트나 주소에 넣지 않습니다.

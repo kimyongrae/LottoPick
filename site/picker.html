@@ -1,0 +1,25 @@
+    <section class="card picker" aria-labelledby="picker-title">
+      <form class="pick-form" id="pick-form">
+        <div class="picker-head">
+          <h1 id="picker-title">{{genTitle}}</h1>
+          <p class="hint" id="quantity-hint">{{max}}</p>
+        </div>
+        <div class="quantity-control">
+          <label for="quantity">{{count}}</label>
+          <div class="stepper">
+            <button type="button" id="less" aria-label="{{less}}" disabled>−</button>
+            <input type="number" id="quantity" inputmode="numeric" aria-describedby="quantity-hint" min="1" max="20" step="1" value="1" required autocomplete="off">
+            <button type="button" id="plus" aria-label="{{plus}}">+</button>
+          </div>
+        </div>
+        <button type="submit" id="generate" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span id="draw-cta">{{generate}}</span></button>
+      </form>
+      <section class="results-panel" aria-labelledby="history-title">
+      <div class="records-head"><div><div class="title-line"><h2 id="history-title">{{myPicks}}</h2><span id="history-total">{{zero}}</span></div><p class="hint">{{historyHint}}</p></div>
+        <div class="exports"><button id="xlsx" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>{{excel}}</button><button id="png" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>{{png}}</button><button id="reset" type="button" disabled>{{reset}}</button></div>
+      </div>
+      <div id="history-empty"><div class="empty-balls" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div><p>{{empty}}</p></div>
+      <ol id="saved-rows" aria-label="{{newest}}"></ol>
+      <button type="button" id="more" hidden>{{more}} <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      </section>
+    </section>

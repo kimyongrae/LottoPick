@@ -1,6 +1,7 @@
 "use strict";
 
-const TicketExport = (() => {
+globalThis.TicketExport = (() => {
+  const en = document.documentElement.lang === "en";
   const declaration = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const sheets = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
   const relations = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -28,9 +29,9 @@ const TicketExport = (() => {
       return typeof value==="number" ? start+'><v>'+value+'</v></c>' : start+' t="inlineStr"><is><t>'+escapeText(value)+'</t></is></c>';
     }
     const rowXml = (i,h,cells) => '<row r="'+i+'" ht="'+h+'" customHeight="1">'+cells+'</row>';
-    const headers = Array.from({length: 6}, (_, i) => "번호 " + (i + 1));
-    const summary = `총 ${records.length}개   ·   최근에 뽑은 순   ·   ${Lotto.stamp(Date.now())} 저장`;
-    const table = rowXml(1, 36, cell(0, 1, "로또픽  |  나의 로또 번호표", 4)) +
+    const headers = Array.from({length: 6}, (_, i) => (en ? "Number " : "번호 ") + (i + 1));
+    const summary = en ? records.length + " lines   ·   Newest first   ·   " + new Date().toISOString().slice(0,19).replace("T"," ") + " UTC" : `총 ${records.length}개   ·   최근에 뽑은 순   ·   ${Lotto.stamp(Date.now())} 저장`;
+    const table = rowXml(1, 36, cell(0, 1, en ? "LottoPick  |  My numbers" : "로또픽  |  나의 로또 번호표", 4)) +
       rowXml(2, 25, cell(0, 2, summary, 5)) +
       rowXml(3, 25, headers.map((name, col) => cell(col, 3, name, 1)).join("")) +
       records.map((record, index) => {
@@ -41,7 +42,7 @@ const TicketExport = (() => {
     const files = {
       "[Content_Types].xml": `<Types xmlns="${contentTypes}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
       "_rels/.rels": `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${relations}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
-      "xl/workbook.xml": `<workbook xmlns="${sheets}" xmlns:r="${relations}"><sheets><sheet name="로또픽 번호표" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+      "xl/workbook.xml": `<workbook xmlns="${sheets}" xmlns:r="${relations}"><sheets><sheet name="${en ? "My numbers" : "로또픽 번호표"}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
       "xl/_rels/workbook.xml.rels": `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${relations}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${relations}/styles" Target="styles.xml"/></Relationships>`,
       "xl/styles.xml": styleSheet,
       "xl/worksheets/sheet1.xml": `<worksheet xmlns="${sheets}"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="6" width="12" customWidth="1"/></cols><sheetData>${table}</sheetData><autoFilter ref="A3:F${records.length+3}"/><mergeCells count="2"><mergeCell ref="A1:F1"/><mergeCell ref="A2:F2"/></mergeCells></worksheet>`
@@ -73,9 +74,9 @@ const TicketExport = (() => {
     const gradient = ctx.createLinearGradient(0, 0, width, 0);
     gradient.addColorStop(0, "#452785"); gradient.addColorStop(1, "#7954df");
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, headerHeight);
-    label("로또픽", margin, 21, 13, 650, "#e6d9ff");
-    label("나의 로또 번호표", margin, 49, 23, 750, "#fff");
-    label("총 " + records.length + "개", width - margin, 48, 15, 630, "#fff", "right");
+    label(en ? "LottoPick" : "로또픽", margin, 21, 13, 650, "#e6d9ff");
+    label(en ? "My lotto numbers" : "나의 로또 번호표", margin, 49, 23, 750, "#fff");
+    label(en ? String(records.length) : "총 " + records.length + "개", width - margin, 48, 15, 630, "#fff", "right");
     const numberStart = 50;
     const cellWidth = (width - margin - numberStart) / 6;
     records.forEach((record, row) => {
@@ -102,7 +103,7 @@ const TicketExport = (() => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "로또픽_번호표_" + records.length + "개_" + Lotto.stamp(Date.now()).replace(/\D/g,"") + "." + ext;
+    link.download = (en ? "LottoPick_" + records.length + "_" : "로또픽_번호표_" + records.length + "개_") + Lotto.stamp(Date.now()).replace(/\D/g,"") + "." + ext;
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }

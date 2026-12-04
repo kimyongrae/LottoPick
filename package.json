@@ -1,0 +1,9 @@
+{
+  "name": "lottopick",
+  "private": true,
+  "scripts": {
+    "build": "node site/build.mjs",
+    "predeploy": "npm run build",
+    "deploy": "cf deploy ./dist"
+  }
+}

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://lottopick.dayrvia.com/</loc>
-  </url>
+  <url><loc>https://lottopick.dayrvia.com/</loc></url>
+  <url><loc>https://lottopick.dayrvia.com/results/</loc></url>
+  <url><loc>https://lottopick.dayrvia.com/check/</loc></url>
+  <url><loc>https://lottopick.dayrvia.com/en/</loc></url>
+  <url><loc>https://lottopick.dayrvia.com/en/results/</loc></url>
+  <url><loc>https://lottopick.dayrvia.com/en/check/</loc></url>
 </urlset>

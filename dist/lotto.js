@@ -89,3 +89,6 @@ const Lotto = (() => {
   return {calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, letter,
     color: n => colorNames[colorIndex(n)], colors: n => palette[colorIndex(n)]};
 })();
+
+// The static build also renders the published draw snapshots.
+if (typeof module !== "undefined") module.exports = Lotto;
