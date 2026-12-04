@@ -72,7 +72,14 @@
     announce(en ? "Picks cleared." : "뽑은 번호를 모두 비웠어요.");
     el("generate").focus({preventScroll:true});
   });
-  const formats = ["xlsx", "png"];
+  const kakao = /KAKAOTALK/i.test(navigator.userAgent);
+  if (kakao) {
+    el("xlsx").hidden = true;
+    el("png").hidden = true;
+    el("kakao-save-notice").textContent = en ? "Excel and PNG downloads are unavailable in KakaoTalk. Open this page in a browser to save." : "카카오톡에서는 엑셀과 PNG 저장을 사용할 수 없어요. 브라우저로 열어 저장해 주세요.";
+    el("kakao-save-notice").hidden = false;
+  }
+  const formats = kakao ? [] : ["xlsx", "png"];
   const downloadLinks = new Map();
 
   async function prepareFile(format, snapshot) {

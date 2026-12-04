@@ -1,1 +1,5 @@
 /rss /rss.xml 301
+/check /results/ 301
+/check/ /results/ 301
+/en/check /en/results/ 301
+/en/check/ /en/results/ 301

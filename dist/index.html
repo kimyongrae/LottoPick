@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=e33c0429a3eb">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"로또 번호 뽑기","description":"1부터 45까지 서로 다른 숫자 6개를 뽑으세요. 한 번에 최대 20개 조합을 만들고 엑셀 번호표나 PNG 이미지로 저장할 수 있습니다.","url":"https://lottopick.dayrvia.com/","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"}}</script>
 <script src="/lotto.js?v=aca77275f2b2" defer></script>
-<script src="/app.js?v=38e3ae523261" defer></script>
+<script src="/app.js?v=92fe7ba8aff2" defer></script>
 <script src="/results.js?v=b765048be557" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
@@ -76,6 +76,7 @@
       <div class="records-head"><div><div class="title-line"><h2 id="history-title">내가 뽑은 번호</h2><span id="history-total">0개</span></div><p class="hint">최근 20개까지 표시돼요. 새로고침하면 뽑은 번호가 비워져요.</p></div>
         <div class="exports"><a id="xlsx" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀 저장</a><a id="png" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>PNG 저장</a><button id="reset" type="button" disabled>번호 초기화</button></div>
       </div>
+      <p id="kakao-save-notice" class="hint" hidden></p>
       <div id="history-empty"><div class="empty-balls" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div><p>뽑은 번호가 여기에 표시돼요.</p></div>
       <ol id="saved-rows" aria-label="최근에 뽑은 번호부터"></ol>
       <button type="button" id="more" hidden>더보기 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
@@ -83,8 +84,7 @@
     </section>
 
 <nav class="tool-links" aria-label="로또 도구"><a href="/" aria-current="page">번호 뽑기</a>
-<a href="/results/">당첨번호</a>
-<a href="/check/">내 번호 대조</a></nav>
+<a href="/results/">당첨번호</a></nav>
 <section class="card guide"><h2>뽑은 번호를 보관하는 방법</h2><p>뽑을 개수를 정하고 버튼을 누르면 한 줄에 숫자 6개가 작은 순서대로 나옵니다. 휴대전화에서 다시 보려면 PNG로, 여러 줄을 표에서 비교하려면 엑셀로 저장하세요.</p>
 <h3>자주 묻는 질문</h3><details><summary>같은 숫자가 두 번 나올 수 있나요?</summary><p>한 줄 안에서는 같은 숫자가 나오지 않습니다. 서로 다른 줄은 독립적으로 생성하므로 같은 숫자나 조합이 다시 나올 수 있어요.</p></details>
 <details><summary>새로고침하면 어떻게 되나요?</summary><p>화면에는 최근 20줄만 남고 새로고침하면 모두 비워집니다. 보관할 번호는 페이지를 떠나기 전에 저장하세요.</p></details></section>

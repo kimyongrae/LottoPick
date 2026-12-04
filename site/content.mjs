@@ -33,23 +33,6 @@ export const pages = {
       usage: "Enter the draw number printed on your ticket. The first six balls are the winning numbers. The separate ball after the plus sign is the bonus. Expand First prize to see the payout per winning line in Korean won.",
       faq: [["When do the numbers update?", "Draws take place on Saturday in Korea. If a completed draw has no published result yet, this tab checks every minute while visible. Published results are cached on your device for six hours."], ["Where can I confirm a payout?", "The DongHang Lottery link opens the official operator’s results for the selected draw. Use the official result when checking a claim."]]
     }
-  },
-  checker: {
-    slug: "check/",
-    ko: {
-      nav: "내 번호 대조", title: "로또 당첨 확인기 | 내 번호 6개 대조 · 로또픽",
-      description: "회차를 선택하고 복권 한 줄의 숫자 6개를 입력하면 일치한 번호, 보너스 일치 여부와 예상 등수를 바로 확인할 수 있습니다.",
-      heading: "내 로또 번호 당첨 확인", guide: "복권 한 줄을 대조하는 방법",
-      usage: "먼저 복권에 적힌 회차를 선택하세요. 한 줄의 번호 6개를 공백이나 쉼표로 구분해 입력하고 대조하세요. 여러 줄을 샀다면 같은 회차에서 한 줄씩 바꿔 확인할 수 있습니다.",
-      faq: [["보너스 번호도 입력하나요?", "복권에 적힌 내 번호 6개만 입력하세요. 당첨번호 5개가 맞았을 때 남은 번호가 보너스와 같으면 2등, 다르면 3등입니다."], ["입력한 번호는 어디에 남나요?", "내 번호는 이 페이지 안에서만 대조하며 서버로 보내지 않습니다. 새로고침하면 입력한 번호가 지워집니다."]]
-    },
-    en: {
-      nav: "Ticket checker", title: "Korean Lotto 6/45 Ticket Checker | LottoPick",
-      description: "Check six numbers from your Korean Lotto ticket against a selected draw. See matched numbers, bonus matches and the prize tier in your browser.",
-      heading: "Korean Lotto 6/45 ticket checker", guide: "Check one line from your ticket",
-      usage: "Select the draw on your ticket, then enter the six numbers from one line, separated by spaces or commas. For a multi-line ticket, keep the same draw and check each line separately.",
-      faq: [["Do I enter a bonus ball?", "Enter only the six numbers on your ticket. Five main matches plus the bonus give second prize. Five main matches without the bonus give third prize."], ["Are my ticket numbers uploaded?", "The comparison runs on your device. Only the public draw number is used to look up the result. Reload the page to clear the numbers you entered."]]
-    }
   }
 };
 

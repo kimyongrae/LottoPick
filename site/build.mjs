@@ -25,8 +25,8 @@ for (const lang of languages) {
   const other = lang === "ko" ? "en" : "ko";
   for (const [feature, page] of Object.entries(pages)) {
     const c = page[lang], l = labels[lang], path = pathFor(lang, page), url = origin + path;
-    const isGenerator = feature === "generator", isChecker = feature === "checker";
-    const scripts = ["lotto", ...(isGenerator ? ["app"] : []), ...(isChecker ? ["checker"] : []), "results"];
+    const isGenerator = feature === "generator";
+    const scripts = ["lotto", ...(isGenerator ? ["app"] : []), "results"];
     const nav = Object.values(pages).map(p => `<a href="${pathFor(lang,p)}"${p === page ? ' aria-current="page"' : ''}>${p[lang].nav}</a>`).join("\n");
     const verify = process.env.GOOGLE_SITE_VERIFICATION;
     const archive = feature === "results" ? `<section class="card guide"><h2>${l.archived}</h2>
@@ -35,9 +35,6 @@ for (const lang of languages) {
       </tbody></table></section>` : "";
     const lookup = `<form class="lookup" id="lookup"><label for="lookup-round">${l.lookup}</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${l.search}</button></form>`;
-    const checker = `<form id="check-form" class="card"><label for="ticket">${l.yourNumbers}</label>
-      <input id="ticket" type="text" placeholder="3, 11, 18, 24, 32, 45" maxlength="80" autocomplete="off" required>
-      <button class="primary">${l.compare}</button><output id="check-output" aria-live="polite"></output></form>`;
     const schema = {"@context":"https://schema.org","@type":"WebPage",name:c.heading,description:c.description,url,inLanguage:lang,
       isPartOf:{"@type":"WebSite","@id":origin+"/#website",url:origin+"/",name:"로또픽",alternateName:"LottoPick"}};
     const html = `<!doctype html>
@@ -64,7 +61,7 @@ ${scripts.map(s=>`<script src="${assetUrl(s + ".js")}" defer></script>`).join("\
 <main class="wrap" id="main">
 ${isGenerator ? "" : `<header class="page-intro"><h1>${c.heading}</h1>${lookup}</header>`}
 ${render(hero,l)}
-${isGenerator ? render(picker,{...l,genTitle:c.heading}) : isChecker ? checker : archive}
+${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive}
 <nav class="tool-links" aria-label="${lang === "ko" ? "로또 도구" : "Lotto tools"}">${nav}</nav>
 <section class="card guide"><h2>${c.guide}</h2><p>${c.usage}</p>
 <h3>${l.faq}</h3>${c.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}</section>
