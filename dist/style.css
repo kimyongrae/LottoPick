@@ -98,4 +98,4 @@ main.wrap{padding-bottom:36px}.hero{min-height:194px;margin:22px 0 18px;border-r
   .results-panel{padding-top:17px}.results-panel .row-balls .ball{width:clamp(26px,7.5vw,37px);font-size:1rem}
 }
 
-.save-help{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:10px}.save-help p{margin:0 0 8px}.save-help img{display:block;max-width:min(100%,480px);height:auto}.save-help textarea{width:100%;font:inherit}.save-help button,.save-help a{display:inline-block;background:white;color:#594097;border:1px solid var(--line);border-radius:7px;padding:6px 12px;margin:0 8px 8px 0;font:inherit}.save-help summary{cursor:pointer}.exports a[href]{cursor:pointer}.exports a[aria-disabled="true"]{cursor:default}
+.exports a[href]{cursor:pointer}.exports a[aria-disabled="true"]{cursor:default}
