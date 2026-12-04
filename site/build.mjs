@@ -1,10 +1,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 import Lotto from "../dist/lotto.js";
 import { labels, pages } from "./content.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+function assetUrl(name) {
+  const hash = createHash("sha256").update(readFileSync(join(root, "dist", name))).digest("hex");
+  return "/" + name + "?v=" + hash.slice(0, 12);
+}
 const origin = "https://lottopick.dayrvia.com";
 const languages = ["ko", "en"];
 const pathFor = (lang, page) => (lang === "ko" ? "/" : "/en/") + page.slug;
@@ -49,9 +54,9 @@ ${verify ? `<meta name="google-site-verification" content="${esc(verify)}">` : "
 <meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}">
 <meta property="og:locale" content="${lang === "ko" ? "ko_KR" : "en_US"}"><meta property="og:url" content="${url}">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="${assetUrl("style.css")}">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-${scripts.map(s=>`<script src="/${s}.js" defer></script>`).join("\n")}
+${scripts.map(s=>`<script src="${assetUrl(s + ".js")}" defer></script>`).join("\n")}
 </head><body>${symbols}
 <a class="skip" href="#main">${l.skip}</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="${pathFor(lang,pages.generator)}"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-clover"/></svg></span>${l.brand}</a>

@@ -13,11 +13,11 @@
 <meta property="og:title" content="로또 번호 생성기 | 로또픽 6/45 번호 뽑기"><meta property="og:description" content="1부터 45까지 서로 다른 숫자 6개를 뽑으세요. 한 번에 최대 20개 조합을 만들고 엑셀 번호표나 PNG 이미지로 저장할 수 있습니다.">
 <meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://lottopick.dayrvia.com/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=fd62a6391dc6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"로또 번호 뽑기","description":"1부터 45까지 서로 다른 숫자 6개를 뽑으세요. 한 번에 최대 20개 조합을 만들고 엑셀 번호표나 PNG 이미지로 저장할 수 있습니다.","url":"https://lottopick.dayrvia.com/","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"}}</script>
-<script src="/lotto.js" defer></script>
-<script src="/app.js" defer></script>
-<script src="/results.js" defer></script>
+<script src="/lotto.js?v=aca77275f2b2" defer></script>
+<script src="/app.js?v=fdeb20188f9f" defer></script>
+<script src="/results.js?v=b765048be557" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -74,8 +74,9 @@
       </form>
       <section class="results-panel" aria-labelledby="history-title">
       <div class="records-head"><div><div class="title-line"><h2 id="history-title">내가 뽑은 번호</h2><span id="history-total">0개</span></div><p class="hint">최근 20개까지 표시돼요. 새로고침하면 뽑은 번호가 비워져요.</p></div>
-        <div class="exports"><button id="xlsx" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀 저장</button><button id="png" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>PNG 저장</button><button id="reset" type="button" disabled>번호 초기화</button></div>
+        <div class="exports"><a id="xlsx" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀 저장</a><a id="png" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>PNG 저장</a><button id="reset" type="button" disabled>번호 초기화</button></div>
       </div>
+      <section id="save-help" class="save-help" hidden aria-live="polite"></section>
       <div id="history-empty"><div class="empty-balls" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div><p>뽑은 번호가 여기에 표시돼요.</p></div>
       <ol id="saved-rows" aria-label="최근에 뽑은 번호부터"></ol>
       <button type="button" id="more" hidden>더보기 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>

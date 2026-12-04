@@ -13,11 +13,11 @@
 <meta property="og:title" content="Korean Lotto 6/45 Number Generator | LottoPick"><meta property="og:description" content="Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG.">
 <meta property="og:locale" content="en_US"><meta property="og:url" content="https://lottopick.dayrvia.com/en/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=fd62a6391dc6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Korean Lotto 6/45 number generator","description":"Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG.","url":"https://lottopick.dayrvia.com/en/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"}}</script>
-<script src="/lotto.js" defer></script>
-<script src="/app.js" defer></script>
-<script src="/results.js" defer></script>
+<script src="/lotto.js?v=aca77275f2b2" defer></script>
+<script src="/app.js?v=fdeb20188f9f" defer></script>
+<script src="/results.js?v=b765048be557" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -74,8 +74,9 @@
       </form>
       <section class="results-panel" aria-labelledby="history-title">
       <div class="records-head"><div><div class="title-line"><h2 id="history-title">My picks</h2><span id="history-total">0 lines</span></div><p class="hint">Your latest 20 lines appear here. Reloading clears your picks.</p></div>
-        <div class="exports"><button id="xlsx" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>Save Excel</button><button id="png" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Save PNG</button><button id="reset" type="button" disabled>Clear picks</button></div>
+        <div class="exports"><a id="xlsx" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>Save Excel</a><a id="png" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Save PNG</a><button id="reset" type="button" disabled>Clear picks</button></div>
       </div>
+      <section id="save-help" class="save-help" hidden aria-live="polite"></section>
       <div id="history-empty"><div class="empty-balls" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div><p>Your picks will appear here.</p></div>
       <ol id="saved-rows" aria-label="Newest picks first"></ol>
       <button type="button" id="more" hidden>Show more <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
