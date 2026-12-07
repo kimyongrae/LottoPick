@@ -30,13 +30,18 @@ for (const lang of languages) {
     const nav = Object.values(pages).map(p => `<a href="${pathFor(lang,p)}"${p === page ? ' aria-current="page"' : ''}>${p[lang].nav}</a>`).join("\n");
     const verify = process.env.GOOGLE_SITE_VERIFICATION;
     const archive = feature === "results" ? `<section class="card guide"><h2>${l.archived}</h2>
-      <table><thead><tr><th>${l.draw}</th><th>${l.main}</th><th>${l.bonus}</th></tr></thead><tbody>
-      ${Lotto.snapshots.map(r => `<tr><th><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${r.round}</a><small>${r.date}</small></th><td>${r.numbers.join(" · ")}</td><td>${r.bonus}</td></tr>`).join("\n")}
+      <table><caption>${lang === "ko" ? "추첨일 기준 과거 회차 기록 · 회차를 누르면 동행복권 공식 결과가 열립니다." : "Archived by draw date. Select a draw to see the official DongHang Lottery result."}</caption><thead><tr><th>${l.draw}</th><th>${l.main}</th><th>${l.bonus}</th></tr></thead><tbody>
+      ${Lotto.snapshots.map(r => `<tr><th><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${r.round}</a><small><time datetime="${r.date}">${r.date}</time></small></th><td>${r.numbers.join(" · ")}</td><td>${r.bonus}</td></tr>`).join("\n")}
       </tbody></table></section>` : "";
     const lookup = `<form class="lookup" id="lookup"><label for="lookup-round">${l.lookup}</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${l.search}</button></form>`;
     const schema = {"@context":"https://schema.org","@type":"WebPage",name:c.heading,description:c.description,url,inLanguage:lang,
       isPartOf:{"@type":"WebSite","@id":origin+"/#website",url:origin+"/",name:"로또픽",alternateName:"LottoPick"}};
+    if (isGenerator) {
+      schema.mainEntity = {"@type":"WebApplication", name:c.heading, url, inLanguage:lang, applicationCategory:"UtilitiesApplication", operatingSystem:"Web", isAccessibleForFree:true, description:c.description};
+    } else {
+      schema.citation = Lotto.snapshots.map(r => "https://www.dhlottery.co.kr/lt645/result?ltEpsd=" + r.round);
+    }
     const html = `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

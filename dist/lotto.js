@@ -13,6 +13,7 @@ const Lotto = (() => {
   ];
   // Verified published results keep the matching weeks usable offline.
   const snapshots = [
+    { round: 1253, date: "2026-12-05", numbers: [6,12,16,20,32,41], bonus: 18, prize: 1681434985, winners: 16 },
     { round: 1252, date: "2026-11-28", numbers: [9,19,23,28,33,44], bonus: 43, prize: 1759099758, winners: 16 },
     { round: 1251, date: "2026-11-21", numbers: [14,18,19,29,40,45], bonus: 1, prize: 2068843286, winners: 14 }
   ];

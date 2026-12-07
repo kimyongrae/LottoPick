@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node site/build.mjs",
+    "preview": "node site/preview.mjs",
     "predeploy": "npm run build",
     "deploy": "cf deploy ./dist"
   }
