@@ -3,7 +3,8 @@
 (() => {
   const el = id => document.getElementById(id);
   const en = document.documentElement.lang === "en";
-  const drawLabel = n => en ? "Draw " + n : "제" + n + "회";
+  const copy = Lotto.copy();
+  const drawLabel = round => Lotto.text(copy.drawNumber, {round});
   const resultPrefix = "lottopick.draw.v1.";
   const cache = new Map();
   const requests = new Set();
@@ -35,20 +36,32 @@
     const entry = cachedDraw(round);
     const result = future ? null : entry.result;
     document.dispatchEvent(new CustomEvent("draw-update", {detail: {round, result}}));
-    el("draw-date").textContent = en ? Lotto.dateOf(round) + (future ? " · Scheduled (KST)" : " · Draw date (KST)") : Lotto.dateOf(round).replaceAll("-",". ") + ". (토) " + (future ? "추첨 예정" : "추첨");
+    const isoDate = Lotto.dateOf(round);
+    const date = en ? isoDate : isoDate.replaceAll("-", ". ") + ".";
+    el("draw-date").textContent = Lotto.text(future ? copy.dateScheduled : copy.dateDrawn, {date});
     el("official").href = "https://www.dhlottery.co.kr/lt645/result?ltEpsd=" + (future ? Lotto.calendar().latestDue : round);
     if (el("lookup-round") && document.activeElement !== el("lookup-round")) el("lookup-round").value = round;
     const prize = el("prize");
     prize.hidden = !result;
     if (result) {
-      el("prize-value").textContent = en ? "₩" + result.prize.toLocaleString("en-US") + " per line · " + result.winners + " winning lines" : "1등 한 줄당 " + result.prize.toLocaleString("ko-KR") + "원 · 총 " + result.winners.toLocaleString("ko-KR") + "줄";
+      const digits = n => n.toLocaleString(en ? "en-US" : "ko-KR");
+      el("prize-value").textContent = Lotto.text(copy.prizeAmount, {amount:digits(result.prize), winners:digits(result.winners)});
       el("draw-detail").innerHTML = '<div class="win-balls">' + result.numbers.map(ball).join("") +
-        '<span class="plus">+</span>' + ball(result.bonus) + '<span class="bonus-caption">' + (en ? "Bonus" : "보너스") + '</span></div>';
+        '<span class="plus">+</span>' + ball(result.bonus) + '<span class="bonus-caption"></span></div>';
+      el("draw-detail").querySelector(".bonus-caption").textContent = copy.bonus;
     } else {
-      const text = future ? (en ? "Saturday draw, around 8:35 pm KST." : "토요일 오후 8시 35분경 추첨해요.") : requests.has(round) ? (en ? "Looking up this draw…" : "당첨번호를 확인하고 있어요.") :
-        entry.pending ? (en ? "Results pending. Checking every minute." : "결과 발표를 기다리고 있어요. 1분마다 확인해요.") :
-        en ? 'Result unavailable. <button class="retry" type="button">Try again</button>' : '결과를 불러오지 못했어요. <button class="retry" type="button">다시 조회</button>';
-      el("draw-detail").innerHTML = '<div class="pending">' + text + '</div>';
+      const loading = requests.has(round);
+      const status = document.createElement("div");
+      status.className = "pending";
+      status.textContent = future ? copy.scheduled : loading ? copy.loading : entry.pending ? copy.pending : copy.resultError;
+      if (!future && !loading && !entry.pending) {
+        const retry = document.createElement("button");
+        retry.className = "retry";
+        retry.type = "button";
+        retry.textContent = copy.retry;
+        status.append(" ", retry);
+      }
+      el("draw-detail").replaceChildren(status);
     }
   }
   async function updateResult(round, {manual = false, tick = false} = {}) {
@@ -88,7 +101,7 @@
     if (currentWeek !== cal.current || lastDue !== cal.latestDue) {
       currentWeek = cal.current; lastDue = cal.latestDue;
       if (el("lookup-round")) el("lookup-round").max = cal.current;
-      const weeks = en ? ["This week", "Last week", "Two weeks ago"] : ["이번 주", "지난주", "지지난주"];
+      const weeks = [copy.thisWeek, copy.lastWeek, copy.twoWeeksAgo];
       const groups = weeks.map((label, i) => {
         const group = document.createElement("optgroup"); group.label = label;
         group.append(new Option(drawLabel(cal.current - i) + " · " + label, cal.current - i));

@@ -9,10 +9,10 @@ const redirects = new Map((await readFile(resolve(root,"_redirects"),"utf8")).tr
 // Emulate edge injection only in preview. A test token and a local endpoint keep preview visits separate.
 const beacon = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" crossorigin="anonymous" data-cf-beacon='{"token":"00000000000000000000000000000000","version":"2024.11.0","spa":false}'></script>`;
 
-http.createServer(async (req,res) => {
+export async function servePreview(req,res,{analytics = true} = {}) {
   try {
     const pathname = decodeURIComponent(new URL(req.url,"http://localhost").pathname);
-    if (pathname === "/cdn-cgi/rum" && req.method === "POST") {
+    if (analytics && pathname === "/cdn-cgi/rum" && req.method === "POST") {
       req.resume();
       console.log("Local Web Analytics beacon received");
       res.writeHead(204).end();
@@ -23,9 +23,14 @@ http.createServer(async (req,res) => {
     const file = resolve(root,"." + pathname + (pathname.endsWith("/") ? "index.html" : ""));
     if (!file.startsWith(resolve(root) + sep) || !mime[extname(file)]) return res.writeHead(404).end();
     const bytes = await readFile(file);
-    const body = extname(file) === ".html" ? bytes.toString().replace("</body>",beacon + "</body>") : bytes;
+    const body = analytics && extname(file) === ".html" ? bytes.toString().replace("</body>",beacon + "</body>") : bytes;
     res.writeHead(200,{"Content-Type":mime[extname(file)],"Cache-Control":"no-store","X-Robots-Tag":"noindex"}).end(body);
   } catch {
     res.writeHead(404).end();
   }
-}).listen(4174,"0.0.0.0",()=>console.log("Local LottoPick preview listening on port 4174"));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  http.createServer((req,res) => servePreview(req,res))
+    .listen(4174,"0.0.0.0",()=>console.log("Local LottoPick preview listening on port 4174"));
+}

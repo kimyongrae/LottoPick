@@ -4,6 +4,7 @@
   "scripts": {
     "build": "node site/build.mjs",
     "preview": "node site/preview.mjs",
+    "edit:copy": "node site/editor/server.mjs",
     "predeploy": "npm run build",
     "deploy": "cf deploy ./dist"
   }

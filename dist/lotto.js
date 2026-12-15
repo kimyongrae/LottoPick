@@ -87,7 +87,9 @@ const Lotto = (() => {
   const stamp = at => formatter.format(at);
   const letter = index => String.fromCharCode(65 + index);
   const colorIndex = n => Math.floor((n - 1) / 10);
-  return {calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, letter,
+  const copy = () => JSON.parse(document.getElementById("site-copy").textContent);
+  const text = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+  return {copy, text, calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, letter,
     color: n => colorNames[colorIndex(n)], colors: n => palette[colorIndex(n)]};
 })();
 

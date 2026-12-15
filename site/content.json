@@ -1,0 +1,220 @@
+{
+  "pages": {
+    "generator": {
+      "slug": "",
+      "ko": {
+        "nav": "번호 뽑기",
+        "title": "로또 번호 뽑기 · 6/45 번호 생성기 | 로또픽",
+        "description": "로또 번호 뽑기를 무료로 해보세요. 1부터 45까지 숫자 6개를 무작위로 뽑아 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다.",
+        "heading": "로또 6/45 번호 생성기",
+        "guide": "로또 번호를 뽑아 엑셀이나 이미지로 저장하려면?",
+        "usage": "로또 번호를 뽑아보려면 개수를 정하고 버튼을 누르세요. 한 줄에 숫자 6개가 작은 순서대로 나옵니다. 휴대전화에서 다시 보려면 PNG로, 여러 줄을 표에서 비교하려면 엑셀로 저장하세요.",
+        "faq": [
+          [
+            "로또 픽 해보기는 어떻게 하나요?",
+            "뽑을 개수를 선택하고 번호 뽑기 버튼을 누르면 로또픽이 번호를 무작위로 뽑아줍니다."
+          ],
+          [
+            "같은 숫자가 두 번 나올 수 있나요?",
+            "한 줄 안에서는 같은 숫자가 나오지 않습니다. 서로 다른 줄은 독립적으로 생성하므로 같은 숫자나 조합이 다시 나올 수 있어요."
+          ],
+          [
+            "새로고침하면 어떻게 되나요?",
+            "화면에는 최근 20줄만 남고 새로고침하면 모두 비워집니다. 보관할 번호는 페이지를 떠나기 전에 저장하세요."
+          ]
+        ]
+      },
+      "en": {
+        "nav": "Generator",
+        "title": "Korean Lotto 6/45 Number Generator | LottoPick",
+        "description": "Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG.",
+        "heading": "Korean Lotto 6/45 number generator",
+        "guide": "Generate and keep your picks",
+        "usage": "Choose a line count and select Generate. Each line contains six numbers in ascending order. Save a PNG to keep a copy on your phone, or export to Excel to compare several lines side by side.",
+        "faq": [
+          [
+            "Can a number appear twice?",
+            "Each line contains six different numbers. Separate lines are independent, so a number or even a whole combination can appear again."
+          ],
+          [
+            "Will my picks be here tomorrow?",
+            "Only the latest 20 lines are kept on screen. Reloading or leaving the page clears them. Download a copy before you leave."
+          ]
+        ]
+      }
+    },
+    "results": {
+      "slug": "results/",
+      "ko": {
+        "nav": "당첨번호",
+        "title": "로또 당첨 번호 확인하기 · 회차별 결과 조회 | 로또픽",
+        "description": "이번 주와 지난주 로또 당첨번호, 보너스 번호, 1등 당첨금을 확인하세요. 회차를 입력하면 과거 추첨 결과도 조회할 수 있습니다.",
+        "heading": "로또 당첨번호 회차별 조회",
+        "guide": "지난 회차 결과 찾기",
+        "usage": "복권에 인쇄된 회차를 입력하고 조회를 누르세요. 앞의 여섯 공은 당첨번호, 더하기 기호 뒤의 공은 보너스 번호입니다. 1등 당첨금을 펼치면 한 줄당 금액과 당첨 줄 수를 확인할 수 있어요.",
+        "faq": [
+          [
+            "결과가 아직 없으면 어떻게 하나요?",
+            "추첨이 끝난 회차의 자료가 아직 올라오지 않았다면 화면을 열어 둔 동안 1분마다 다시 확인합니다. 발표된 결과는 회차별로 6시간 동안 브라우저에서 재사용합니다."
+          ],
+          [
+            "공식 로또 당첨번호는 어디서 확인하나요?",
+            "당첨번호 아래의 동행복권 사이트 링크를 누르면 해당 회차의 공식 결과를 확인할 수 있습니다. 1등 당첨금은 당첨된 한 줄당 금액입니다."
+          ]
+        ]
+      },
+      "en": {
+        "nav": "Draw results",
+        "title": "Korean Lotto 6/45 Winning Numbers & Draw Results | LottoPick",
+        "description": "Look up Korean Lotto 6/45 winning numbers by draw number. See the bonus ball, draw date and first-prize payout in Korean won.",
+        "heading": "Korean Lotto 6/45 draw results",
+        "guide": "Look up a past draw",
+        "usage": "Enter the draw number printed on your ticket. The first six balls are the winning numbers. The separate ball after the plus sign is the bonus. Expand First prize to see the payout per winning line in Korean won.",
+        "faq": [
+          [
+            "When do the numbers update?",
+            "Draws take place on Saturday in Korea. If a completed draw has no published result yet, this tab checks every minute while visible. Published results are cached on your device for six hours."
+          ],
+          [
+            "Where can I confirm a payout?",
+            "The DongHang Lottery link opens the official operator’s results for the selected draw. Use the official result when checking a claim."
+          ]
+        ]
+      }
+    }
+  },
+  "labels": {
+    "ko": {
+      "brand": "로또픽",
+      "heroLabel": "주간 로또 당첨번호",
+      "drawHeading": "당첨번호",
+      "roundLabel": "회차 선택",
+      "prize": "1등 당첨금",
+      "operator": "동행복권 사이트",
+      "max": "한 번에 최대 20개",
+      "count": "뽑을 개수",
+      "less": "1개 줄이기",
+      "plus": "1개 늘리기",
+      "generate": "번호 1개 뽑기",
+      "myPicks": "내가 뽑은 번호",
+      "zero": "0개",
+      "historyHint": "최근 20개까지 표시돼요. 새로고침하면 뽑은 번호가 비워져요.",
+      "excel": "엑셀 저장",
+      "png": "PNG 저장",
+      "reset": "번호 초기화",
+      "empty": "뽑은 번호가 여기에 표시돼요.",
+      "newest": "최근에 뽑은 번호부터",
+      "more": "더보기",
+      "skip": "본문으로 건너뛰기",
+      "lookup": "회차로 찾기",
+      "search": "조회",
+      "faq": "자주 묻는 질문",
+      "fallback": "실시간 조회와 번호 도구를 사용하려면 자바스크립트를 켜 주세요.",
+      "archived": "지난 로또 당첨번호와 보너스 번호",
+      "main": "당첨번호",
+      "bonus": "보너스",
+      "draw": "회차",
+      "archiveCaption": "추첨일 기준 과거 회차 기록 · 회차를 누르면 동행복권 공식 결과가 열립니다.",
+      "toolsNav": "로또 도구"
+    },
+    "en": {
+      "brand": "LottoPick",
+      "heroLabel": "Korean Lotto winning numbers",
+      "drawHeading": "Winning numbers",
+      "roundLabel": "Select draw",
+      "prize": "First prize",
+      "operator": "DongHang Lottery",
+      "max": "Up to 20 lines at once",
+      "count": "Lines",
+      "less": "One fewer line",
+      "plus": "One more line",
+      "generate": "Generate 1 line",
+      "myPicks": "My picks",
+      "zero": "0 lines",
+      "historyHint": "Your latest 20 lines appear here. Reloading clears your picks.",
+      "excel": "Save Excel",
+      "png": "Save PNG",
+      "reset": "Clear picks",
+      "empty": "Your picks will appear here.",
+      "newest": "Newest picks first",
+      "more": "Show more",
+      "skip": "Skip to content",
+      "lookup": "Find a draw by number",
+      "search": "Look up",
+      "faq": "Frequently asked questions",
+      "fallback": "Enable JavaScript to look up live results and use the number tools.",
+      "archived": "Past Korean Lotto draws",
+      "main": "Winning numbers",
+      "bonus": "Bonus",
+      "draw": "Draw",
+      "archiveCaption": "Archived by draw date. Select a draw to see the official DongHang Lottery result.",
+      "toolsNav": "Lotto tools"
+    }
+  },
+  "messages": {
+    "ko": {
+      "quantityOne": "{count}개",
+      "quantityMany": "{count}개",
+      "generateMany": "번호 {count}개 뽑기",
+      "generateInvalid": "번호 뽑기",
+      "generated": "새 번호 {count}개를 뽑았어요.",
+      "cleared": "뽑은 번호를 모두 비웠어요.",
+      "kakaoSave": "카카오톡에서는 엑셀과 PNG 저장을 사용할 수 없어요. 브라우저로 열어 저장해 주세요.",
+      "saveError": "파일을 준비하지 못했어요. 저장을 다시 눌러 주세요.",
+      "fileName": "로또픽_번호표_{count}개_{date}",
+      "drawNumber": "제{round}회",
+      "dateDrawn": "{date} (토) 추첨",
+      "dateScheduled": "{date} (토) 추첨 예정",
+      "prizeAmount": "1등 한 줄당 {amount}원 · 총 {winners}줄",
+      "scheduled": "토요일 오후 8시 35분경 추첨해요.",
+      "loading": "당첨번호를 확인하고 있어요.",
+      "pending": "결과 발표를 기다리고 있어요. 1분마다 확인해요.",
+      "resultError": "결과를 불러오지 못했어요.",
+      "retry": "다시 조회",
+      "thisWeek": "이번 주",
+      "lastWeek": "지난주",
+      "twoWeeksAgo": "지지난주",
+      "sheetTitle": "로또픽  |  나의 로또 번호표",
+      "sheetName": "로또픽 번호표",
+      "sheetColumn": "번호 {index}",
+      "sheetSummary": "총 {count}개   ·   최근에 뽑은 순   ·   {date} 저장",
+      "pngTitle": "나의 로또 번호표",
+      "pngCount": "총 {count}개"
+    },
+    "en": {
+      "quantityOne": "{count} line",
+      "quantityMany": "{count} lines",
+      "generateMany": "Generate {quantity}",
+      "generateInvalid": "Generate",
+      "generated": "Generated {quantity}",
+      "cleared": "Picks cleared.",
+      "kakaoSave": "Excel and PNG downloads are unavailable in KakaoTalk. Open this page in a browser to save.",
+      "saveError": "Could not prepare the file. Select Save to retry.",
+      "fileName": "LottoPick_{count}_{date}",
+      "drawNumber": "Draw {round}",
+      "dateDrawn": "{date} · Draw date (KST)",
+      "dateScheduled": "{date} · Scheduled (KST)",
+      "prizeAmount": "₩{amount} per line · {winners} winning lines",
+      "scheduled": "Saturday draw, around 8:35 pm KST.",
+      "loading": "Looking up this draw…",
+      "pending": "Results pending. Checking every minute.",
+      "resultError": "Result unavailable.",
+      "retry": "Try again",
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "twoWeeksAgo": "Two weeks ago",
+      "sheetTitle": "LottoPick  |  My numbers",
+      "sheetName": "My numbers",
+      "sheetColumn": "Number {index}",
+      "sheetSummary": "{count} lines   ·   Newest first   ·   {date} UTC",
+      "pngTitle": "My lotto numbers",
+      "pngCount": "{count}"
+    }
+  },
+  "rss": {
+    "title": "로또픽 소식",
+    "description": "로또픽의 기능과 업데이트를 안내합니다.",
+    "itemTitle": "로또픽에서 로또 6/45 번호를 뽑고 당첨번호를 확인하세요",
+    "itemDescription": "1부터 45까지 중 서로 다른 번호 6개를 무작위로 뽑습니다. 한 번에 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다."
+  }
+}

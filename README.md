@@ -4,7 +4,9 @@
 
 ## 페이지와 배포
 
-`site/content.mjs`에 기능별 경로와 두 언어의 문구가 있습니다. `npm run build`를 실행하면 같은 목록으로 각 페이지의 HTML, 언어 간 링크, 대표 주소와 `dist/sitemap.xml`을 생성합니다. `dist`는 정적 호스팅에 바로 올릴 수 있습니다. Cloudflare CLI가 설치되고 인증된 환경에서는 `npm run deploy`가 빌드한 뒤 정적 파일을 배포합니다.
+문구를 수정하려면 `npm run edit:copy`를 실행하고 [로컬 문구 편집기](http://127.0.0.1:46175/__editor/)를 엽니다. 한국어·영어 문구를 페이지별로 검색할 수 있고, 저장하면 `site/content.json`과 로컬 미리보기가 갱신됩니다.
+
+`npm run build`는 `site/content.json`을 읽어 페이지 HTML, 언어 간 링크, 대표 주소, 사이트맵과 RSS를 생성합니다. `dist`는 정적 호스팅에 바로 올릴 수 있습니다. Cloudflare CLI가 설치되고 인증된 환경에서는 `npm run deploy`가 빌드한 뒤 정적 파일을 배포합니다.
 
 ## 검색과 방문 분석
 

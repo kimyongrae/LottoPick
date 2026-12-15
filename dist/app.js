@@ -2,8 +2,8 @@
 
 (() => {
   const el = id => document.getElementById(id);
-  const en = document.documentElement.lang === "en";
-  const countLabel = n => en ? n + (n === 1 ? " line" : " lines") : n + "개";
+  const copy = Lotto.copy();
+  const countLabel = count => Lotto.text(count === 1 ? copy.quantityOne : copy.quantityMany, {count});
   const limit = 20;
   let visible = 5, records = [];
   let noticeTimer;
@@ -25,7 +25,7 @@
   } catch { /* Generated numbers are kept in page memory. */ }
 
   function renderRows() {
-    el("history-total").textContent = countLabel(records.length);
+    el("history-total").textContent = records.length ? countLabel(records.length) : copy.zero;
     el("reset").disabled = records.length === 0;
     el("history-empty").hidden = records.length > 0;
     el("saved-rows").innerHTML = records.slice(0,visible).map((row,i) =>
@@ -33,7 +33,8 @@
       '</span><div class="row-balls">' + row.numbers.map(ball).join("") +
       '</div></li>').join("");
     el("more").hidden = visible >= records.length;
-    el("more").innerHTML = (en ? "Show more (" : "더보기 (") + Math.min(visible,records.length) + "/" + records.length + ") " + icon("down");
+    el("more").textContent = copy.more + " (" + Math.min(visible,records.length) + "/" + records.length + ") ";
+    el("more").insertAdjacentHTML("beforeend", icon("down"));
   }
   const quantity = el("quantity");
   function syncQuantity() {
@@ -41,7 +42,7 @@
     const valid = quantity.validity.valid;
     el("less").disabled = valid && value <= 1;
     el("plus").disabled = valid && value >= 20;
-    el("draw-cta").textContent = valid ? (en ? "Generate " + countLabel(value) : "번호 " + value + "개 뽑기") : (en ? "Generate" : "번호 뽑기");
+    el("draw-cta").textContent = valid ? (value === 1 ? copy.generate : Lotto.text(copy.generateMany, {count:value, quantity:countLabel(value)})) : copy.generateInvalid;
   }
   function stepQuantity(delta) {
     const value = quantity.valueAsNumber;
@@ -61,7 +62,7 @@
     visible = Math.max(5, newRows.length);
     renderRows();
     refreshExports();
-    announce(en ? "Generated " + countLabel(newRows.length) : "새 번호 " + newRows.length + "개를 뽑았어요.");
+    announce(Lotto.text(copy.generated, {count:newRows.length, quantity:countLabel(newRows.length)}));
   });
   el("more").addEventListener("click", () => { visible += 10; renderRows(); });
   el("reset").addEventListener("click", () => {
@@ -69,14 +70,14 @@
     visible = 5;
     renderRows();
     refreshExports();
-    announce(en ? "Picks cleared." : "뽑은 번호를 모두 비웠어요.");
+    announce(copy.cleared);
     el("generate").focus({preventScroll:true});
   });
   const kakao = /KAKAOTALK/i.test(navigator.userAgent);
   if (kakao) {
     el("xlsx").hidden = true;
     el("png").hidden = true;
-    el("kakao-save-notice").textContent = en ? "Excel and PNG downloads are unavailable in KakaoTalk. Open this page in a browser to save." : "카카오톡에서는 엑셀과 PNG 저장을 사용할 수 없어요. 브라우저로 열어 저장해 주세요.";
+    el("kakao-save-notice").textContent = copy.kakaoSave;
     el("kakao-save-notice").hidden = false;
   }
   const formats = kakao ? [] : ["xlsx", "png"];
@@ -85,14 +86,14 @@
   async function prepareFile(format, snapshot) {
     const link = downloadLinks.get(format);
     try {
-      await import("/export.js?v=2");
+      await import("/export.js?v=3");
       if (format === "xlsx") await import("/assets/fflate.min.js?v=1");
       if (records !== snapshot) return;
       const blob = format === "png" ? await TicketExport.png(snapshot) : TicketExport.workbook(snapshot);
       if (records !== snapshot) return;
       const url = URL.createObjectURL(blob);
       const stamp = Lotto.stamp(Date.now()).replace(/\D/g, "");
-      const name = (en ? "LottoPick_" + snapshot.length : "로또픽_번호표_" + snapshot.length + "개") + "_" + stamp + "." + format;
+      const name = Lotto.text(copy.fileName, {count:snapshot.length, date:stamp}) + "." + format;
       link.setAttribute("aria-disabled", "false");
       link.tabIndex = 0;
       link.download = name;
@@ -102,7 +103,7 @@
       link.dataset.retry = "true";
       link.setAttribute("aria-disabled", "false");
       link.tabIndex = 0;
-      announce(en ? "Could not prepare the file. Select Save to retry." : "파일을 준비하지 못했어요. 저장을 다시 눌러 주세요.");
+      announce(copy.saveError);
     }
   }
 
