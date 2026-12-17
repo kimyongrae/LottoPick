@@ -36,16 +36,20 @@
     const entry = cachedDraw(round);
     const result = future ? null : entry.result;
     document.dispatchEvent(new CustomEvent("draw-update", {detail: {round, result}}));
-    const isoDate = Lotto.dateOf(round);
-    const date = en ? isoDate : isoDate.replaceAll("-", ". ") + ".";
+    const date = Lotto.drawDate(Lotto.dateOf(round), document.documentElement.lang);
     el("draw-date").textContent = Lotto.text(future ? copy.dateScheduled : copy.dateDrawn, {date});
     el("official").href = "https://www.dhlottery.co.kr/lt645/result?ltEpsd=" + (future ? Lotto.calendar().latestDue : round);
-    if (el("lookup-round") && document.activeElement !== el("lookup-round")) el("lookup-round").value = round;
+    const input = el("lookup-round");
+    if (input) {
+      if (document.activeElement !== input) input.value = round;
+      Lotto.validateNumber(input, copy.lookupError);
+    }
     const prize = el("prize");
     prize.hidden = !result;
     if (result) {
       const digits = n => n.toLocaleString(en ? "en-US" : "ko-KR");
-      el("prize-value").textContent = Lotto.text(copy.prizeAmount, {amount:digits(result.prize), winners:digits(result.winners)});
+      const prizeText = en && result.winners === 1 ? copy.prizeAmountOne : copy.prizeAmount;
+      el("prize-value").textContent = Lotto.text(prizeText, {amount:digits(result.prize), winners:digits(result.winners)});
       el("draw-detail").innerHTML = '<div class="win-balls">' + result.numbers.map(ball).join("") +
         '<span class="plus">+</span>' + ball(result.bonus) + '<span class="bonus-caption"></span></div>';
       el("draw-detail").querySelector(".bonus-caption").textContent = copy.bonus;
@@ -102,12 +106,8 @@
       currentWeek = cal.current; lastDue = cal.latestDue;
       if (el("lookup-round")) el("lookup-round").max = cal.current;
       const weeks = [copy.thisWeek, copy.lastWeek, copy.twoWeeksAgo];
-      const groups = weeks.map((label, i) => {
-        const group = document.createElement("optgroup"); group.label = label;
-        group.append(new Option(drawLabel(cal.current - i) + " · " + label, cal.current - i));
-        return group;
-      });
-      el("round-select").replaceChildren(...groups);
+      const options = weeks.map((label, i) => new Option(drawLabel(cal.current - i) + " · " + label, cal.current - i));
+      el("round-select").replaceChildren(...options);
       el("round-select").value = String(cal.latestDue);
     }
     renderResult(); updateResult(Number(el("round-select").value), {tick});
@@ -116,6 +116,7 @@
   if (lookup) {
     const input = el("lookup-round");
     input.max = Lotto.calendar().current;
+    input.addEventListener("input", () => Lotto.validateNumber(input, copy.lookupError));
     lookup.addEventListener("submit", event => {
       event.preventDefault();
       const round = input.valueAsNumber;

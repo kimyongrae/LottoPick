@@ -38,6 +38,7 @@
   }
   const quantity = el("quantity");
   function syncQuantity() {
+    Lotto.validateNumber(quantity, copy.quantityError);
     const value = quantity.valueAsNumber;
     const valid = quantity.validity.valid;
     el("less").disabled = valid && value <= 1;
@@ -86,13 +87,14 @@
   async function prepareFile(format, snapshot) {
     const link = downloadLinks.get(format);
     try {
-      await import("/export.js?v=3");
+      await import("/export.js?v=4");
       if (format === "xlsx") await import("/assets/fflate.min.js?v=1");
       if (records !== snapshot) return;
-      const blob = format === "png" ? await TicketExport.png(snapshot) : TicketExport.workbook(snapshot);
+      const at = Date.now();
+      const blob = format === "png" ? await TicketExport.png(snapshot) : TicketExport.workbook(snapshot, at);
       if (records !== snapshot) return;
       const url = URL.createObjectURL(blob);
-      const stamp = Lotto.stamp(Date.now()).replace(/\D/g, "");
+      const stamp = Lotto.stamp(at).replace(/\D/g, "");
       const name = Lotto.text(copy.fileName, {count:snapshot.length, date:stamp}) + "." + format;
       link.setAttribute("aria-disabled", "false");
       link.tabIndex = 0;

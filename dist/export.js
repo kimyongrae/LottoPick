@@ -11,7 +11,7 @@ globalThis.TicketExport = (() => {
   const escapeText = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 
-  function workbook(records) {
+  function workbook(records, at = Date.now()) {
     const fills = ["none","gray125","EAEAEA","FFFFFF","F7F7F7","363636"].map(
       color => color.length === 6 && /^[A-F0-9]+$/.test(color)
         ? '<fill><patternFill patternType="solid"><fgColor rgb="FF'+color+'"/><bgColor indexed="64"/></patternFill></fill>'
@@ -31,8 +31,8 @@ globalThis.TicketExport = (() => {
     }
     const rowXml = (i,h,cells) => '<row r="'+i+'" ht="'+h+'" customHeight="1">'+cells+'</row>';
     const headers = Array.from({length: 6}, (_, i) => Lotto.text(copy.sheetColumn, {index:i + 1}));
-    const date = en ? new Date().toISOString().slice(0,19).replace("T"," ") : Lotto.stamp(Date.now());
-    const summary = Lotto.text(copy.sheetSummary, {count:records.length, date});
+    const date = Lotto.sheetDate(at, document.documentElement.lang);
+    const summary = Lotto.text(en && records.length === 1 ? copy.sheetSummaryOne : copy.sheetSummary, {count:records.length, date});
     const table = rowXml(1, 36, cell(0, 1, copy.sheetTitle, 4)) +
       rowXml(2, 25, cell(0, 2, summary, 5)) +
       rowXml(3, 25, headers.map((name, col) => cell(col, 3, name, 1)).join("")) +
@@ -78,7 +78,8 @@ globalThis.TicketExport = (() => {
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, headerHeight);
     label(copy.brand, margin, 21, 13, 650, "#e6d9ff");
     label(copy.pngTitle, margin, 49, 23, 750, "#fff");
-    label(Lotto.text(copy.pngCount, {count:records.length}), width - margin, 48, 15, 630, "#fff", "right");
+    const countText = en && records.length === 1 ? copy.pngCountOne : copy.pngCount;
+    label(Lotto.text(countText, {count:records.length}), width - margin, 48, 15, 630, "#fff", "right");
     const numberStart = 50;
     const cellWidth = (width - margin - numberStart) / 6;
     records.forEach((record, row) => {

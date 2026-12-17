@@ -33,7 +33,7 @@ export function buildSite({labels, pages, messages, rss}) {
       const verify = process.env.GOOGLE_SITE_VERIFICATION;
       const archive = feature === "results" ? `<section class="card archive"><h2>${esc(l.archived)}</h2>
       <table><caption>${esc(l.archiveCaption)}</caption><thead><tr><th scope="col">${esc(l.draw)}</th><th scope="col">${esc(l.main)}</th><th scope="col">${esc(l.bonus)}</th></tr></thead><tbody>
-      ${Lotto.snapshots.map(r => `<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${esc(Lotto.text(messages[lang].drawNumber,{round:r.round}))}</a><time datetime="${r.date}">${r.date}</time></th><td><div class="archive-numbers">${r.numbers.map(n => `<span>${n}</span>`).join(" ")}</div></td><td>${r.bonus}</td></tr>`).join("\n")}
+      ${Lotto.snapshots.map(r => `<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${esc(Lotto.text(messages[lang].drawNumber,{round:r.round}))}</a><time datetime="${r.date}">${Lotto.drawDate(r.date,lang)}</time></th><td><div class="archive-numbers">${r.numbers.map(n => `<span>${n}</span>`).join(" ")}</div></td><td>${r.bonus}</td></tr>`).join("\n")}
       </tbody></table></section>` : "";
       const lookup = `<form class="lookup" id="lookup"><label for="lookup-round">${esc(l.lookup)}</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${esc(l.search)}</button></form>`;

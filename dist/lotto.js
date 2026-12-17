@@ -85,11 +85,25 @@ const Lotto = (() => {
   const formatter = new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit",
     day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
   const stamp = at => formatter.format(at);
+  const englishStamp = new Intl.DateTimeFormat("en-US", {
+    timeZone:"Asia/Seoul", month:"short", day:"numeric", year:"numeric",
+    hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true
+  });
+  const sheetDate = (at,lang) => lang === "en" ? englishStamp.format(at) : stamp(at);
+  const drawDates = {
+    ko: new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"}),
+    en: new Intl.DateTimeFormat("en-US", {timeZone:"Asia/Seoul", year:"numeric", month:"short", day:"numeric"})
+  };
+  const drawDate = (iso,lang) => drawDates[lang].format(new Date(iso + "T00:00:00+09:00"));
+  function validateNumber(input, message) {
+    input.setCustomValidity("");
+    if (!input.validity.valid) input.setCustomValidity(text(message, {max:input.max}));
+  }
   const letter = index => String.fromCharCode(65 + index);
   const colorIndex = n => Math.floor((n - 1) / 10);
   const copy = () => JSON.parse(document.getElementById("site-copy").textContent);
   const text = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
-  return {copy, text, calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, letter,
+  return {copy, text, calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, sheetDate, drawDate, validateNumber, letter,
     color: n => colorNames[colorIndex(n)], colors: n => palette[colorIndex(n)]};
 })();
 
