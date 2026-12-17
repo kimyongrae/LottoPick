@@ -31,9 +31,9 @@ export function buildSite({labels, pages, messages, rss}) {
       const scripts = ["lotto", ...(isGenerator ? ["app"] : []), "results"];
       const nav = Object.values(pages).map(p => `<a href="${pathFor(lang,p)}"${p === page ? ' aria-current="page"' : ''}>${esc(p[lang].nav)}</a>`).join("\n");
       const verify = process.env.GOOGLE_SITE_VERIFICATION;
-      const archive = feature === "results" ? `<section class="card guide"><h2>${esc(l.archived)}</h2>
+      const archive = feature === "results" ? `<section class="card archive"><h2>${esc(l.archived)}</h2>
       <table><caption>${esc(l.archiveCaption)}</caption><thead><tr><th scope="col">${esc(l.draw)}</th><th scope="col">${esc(l.main)}</th><th scope="col">${esc(l.bonus)}</th></tr></thead><tbody>
-      ${Lotto.snapshots.map(r => `<tr><th><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${r.round}</a><small><time datetime="${r.date}">${r.date}</time></small></th><td>${r.numbers.join(" · ")}</td><td>${r.bonus}</td></tr>`).join("\n")}
+      ${Lotto.snapshots.map(r => `<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${esc(Lotto.text(messages[lang].drawNumber,{round:r.round}))}</a><time datetime="${r.date}">${r.date}</time></th><td><div class="archive-numbers">${r.numbers.map(n => `<span>${n}</span>`).join(" ")}</div></td><td>${r.bonus}</td></tr>`).join("\n")}
       </tbody></table></section>` : "";
       const lookup = `<form class="lookup" id="lookup"><label for="lookup-round">${esc(l.lookup)}</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${esc(l.search)}</button></form>`;
@@ -65,14 +65,14 @@ ${scripts.map(s=>`<script src="${assetUrl(s + ".js")}" defer></script>`).join("\
 </head><body>${symbols}
 <a class="skip" href="#main">${esc(l.skip)}</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="${pathFor(lang,pages.generator)}"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-clover"/></svg></span>${esc(l.brand)}</a>
+<nav class="tool-links" aria-label="${esc(l.toolsNav)}">${nav}</nav>
 <a class="language" lang="${other}" hreflang="${other}" href="${pathFor(other,page)}">${other === "en" ? "English" : "한국어"}</a></div></header>
 <main class="wrap" id="main">
 ${isGenerator ? "" : `<header class="page-intro"><h1>${esc(c.heading)}</h1>${lookup}</header>`}
 ${render(hero,l)}
 ${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive}
-<nav class="tool-links" aria-label="${esc(l.toolsNav)}">${nav}</nav>
-<section class="card guide"><h2>${esc(c.guide)}</h2><p>${esc(c.usage)}</p>
-<h3>${esc(l.faq)}</h3>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}</section>
+<section class="guide"><h2>${esc(c.guide)}</h2><p>${esc(c.usage)}</p>
+<h3>${esc(l.faq)}</h3>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>${esc(a)}</p></details>`).join("\n")}</section>
 <noscript>${esc(l.fallback)}</noscript></main><div class="notice" role="status" id="notice"></div></body></html>\n`;
       files.set(path + "index.html", html);
       urls.push(url);
