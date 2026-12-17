@@ -10,11 +10,25 @@ function assetUrl(name) {
   return "/" + name + "?v=" + hash.slice(0, 12);
 }
 const origin = "https://lottopick.dayrvia.com";
+const analyticsId = "G-8BHK60VWEB";
 const languages = ["ko", "en"];
 const pathFor = (lang, page) => (lang === "ko" ? "/" : "/en/") + page.slug;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const template = name => readFileSync(join(root, "site", name + ".html"), "utf8");
 const scriptJson = value => JSON.stringify(value).replaceAll("<", "\\u003c");
+const googleAnalytics = `<script>
+  if (location.origin === ${scriptJson(origin)}) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ${scriptJson(analyticsId)});
+
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + ${scriptJson(analyticsId)};
+    document.head.append(tag);
+  }
+</script>`;
 const symbols = template("symbols"), picker = template("picker"), hero = template("hero");
 const render = (html, copy) => html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
   if (!(key in copy)) throw new Error("Missing translation: " + key);
@@ -47,6 +61,7 @@ export function buildSite({labels, pages, messages, rss}) {
       const html = `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${googleAnalytics}
 <title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}">
 <link rel="canonical" href="${url}">
 ${languages.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin + pathFor(k,page)}">`).join("\n")}
