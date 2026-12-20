@@ -11,6 +11,8 @@ function assetUrl(name) {
 }
 const origin = "https://lottopick.dayrvia.com";
 const analyticsId = "G-8BHK60VWEB";
+const publisherId = "pub-1260998752478544";
+export const adSenseScript = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisherId}" crossorigin="anonymous"></script>`;
 const languages = ["ko", "en"];
 const pathFor = (lang, page) => (lang === "ko" ? "/" : "/en/") + page.slug;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -62,6 +64,7 @@ export function buildSite({labels, pages, messages, rss}) {
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${googleAnalytics}
+${adSenseScript}
 <title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}">
 <link rel="canonical" href="${url}">
 ${languages.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin + pathFor(k,page)}">`).join("\n")}
@@ -98,6 +101,7 @@ ${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive}
 ${urls.map(url=>`  <url><loc>${url}</loc></url>`).join("\n")}
 </urlset>\n`);
   files.set("/rss.xml", render(template("rss.xml"), rss));
+  files.set("/ads.txt", `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`);
   return files;
 }
 
