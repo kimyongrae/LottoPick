@@ -1,5 +1,14 @@
+/index.html / 301
+/results /results/ 301
+/results/index.html /results/ 301
+/en /en/ 301
+/en/index.html /en/ 301
+/en/results /en/results/ 301
+/en/results/index.html /en/results/ 301
 /rss /rss.xml 301
 /check /results/ 301
 /check/ /results/ 301
+/check/index.html /results/ 301
 /en/check /en/results/ 301
 /en/check/ /en/results/ 301
+/en/check/index.html /en/results/ 301

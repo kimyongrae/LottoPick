@@ -12,7 +12,8 @@ const beacon = `<script type="module" src="https://static.cloudflareinsights.com
 
 export async function servePreview(req,res,{analytics = true} = {}) {
   try {
-    const pathname = decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+    const url = new URL(req.url,"http://localhost");
+    const pathname = decodeURIComponent(url.pathname);
     if (analytics && pathname === "/cdn-cgi/rum" && req.method === "POST") {
       req.resume();
       console.log("Local Web Analytics beacon received");
@@ -20,7 +21,7 @@ export async function servePreview(req,res,{analytics = true} = {}) {
       return;
     }
     if (!["GET","HEAD"].includes(req.method)) return res.writeHead(405).end();
-    if (redirects.has(pathname)) return res.writeHead(301,{Location:redirects.get(pathname)}).end();
+    if (redirects.has(pathname)) return res.writeHead(301,{Location:redirects.get(pathname) + url.search}).end();
     const file = resolve(root,"." + pathname + (pathname.endsWith("/") ? "index.html" : ""));
     if (!file.startsWith(resolve(root) + sep) || !mime[extname(file)]) return res.writeHead(404).end();
     const bytes = await readFile(file);
