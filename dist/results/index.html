@@ -5,6 +5,10 @@
   function redirectPageFragment() {
     const routes = {"generator":"/","results":"/results/","check":"/results/","en":"/en/","en/results":"/en/results/","en/check":"/en/results/"};
     const key = location.hash.slice(1).replace(/^\/|\/$/g, "");
+    const draw = key.match(/^(en\/)?(?:results\/)?([1-9]\d{0,5})$/);
+    if (draw && Number(draw[2]) <= 1255) {
+      routes[key] = (draw[1] ? routes["en/results"] : routes.results) + draw[2] + "/";
+    }
     if (!Object.hasOwn(routes, key)) return;
     const url = routes[key] + location.search;
     if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
@@ -39,11 +43,11 @@
 <meta property="og:title" content="로또 당첨 번호 확인하기 · 회차별 결과 조회 | 로또픽"><meta property="og:description" content="이번 주와 지난주 로또 당첨번호, 보너스 번호, 1등 당첨금을 확인하세요. 회차를 입력하면 과거 추첨 결과도 조회할 수 있습니다.">
 <meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://lottopick.dayrvia.com/results/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a5cde52d4ffc">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"로또 당첨번호 회차별 조회","description":"이번 주와 지난주 로또 당첨번호, 보너스 번호, 1등 당첨금을 확인하세요. 회차를 입력하면 과거 추첨 결과도 조회할 수 있습니다.","url":"https://lottopick.dayrvia.com/results/","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"citation":["https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251"]}</script>
-<script id="site-copy" type="application/json">{"bonus":"보너스","drawNumber":"제{round}회","dateDrawn":"{date} (토)","dateScheduled":"{date} (토) 예정","prizeAmount":"한 줄당 {amount}원 · 1등 {winners}건","scheduled":"토요일 오후 8시 35분경 추첨해요.","loading":"당첨번호를 확인하고 있어요.","pending":"결과가 올라올 때까지 1분마다 확인해요.","resultError":"결과를 불러오지 못했어요.","retry":"다시 조회","thisWeek":"이번 주","lastWeek":"지난주","twoWeeksAgo":"지지난주","lookupError":"회차는 1부터 {max}까지의 정수로 입력해 주세요."}</script>
-<script src="/lotto.js?v=a07881769bd0" defer></script>
-<script src="/results.js?v=b5b91c2d1522" defer></script>
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a84ba0ac4a3c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"로또 당첨번호 회차별 조회","description":"이번 주와 지난주 로또 당첨번호, 보너스 번호, 1등 당첨금을 확인하세요. 회차를 입력하면 과거 추첨 결과도 조회할 수 있습니다.","url":"https://lottopick.dayrvia.com/results/","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"citation":["https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1254","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1255"]}</script>
+<script id="site-copy" type="application/json">{"bonus":"보너스","drawNumber":"제{round}회","dateDrawn":"{date} (토)","dateScheduled":"{date} (토) 예정","prizeAmount":"한 줄당 {amount}원 · 1등 {winners}건","scheduled":"토요일 오후 8시 35분경 추첨해요.","loading":"당첨번호를 확인하고 있어요.","pending":"결과가 올라올 때까지 1분마다 확인해요.","resultError":"결과를 불러오지 못했어요.","retry":"다시 조회","thisWeek":"이번 주","lastWeek":"지난주","twoWeeksAgo":"지지난주","lookupError":"회차는 1부터 {max}까지의 정수로 입력해 주세요.","snapshots":[{"round":1253,"date":"2026-12-05","numbers":[6,12,16,20,32,41],"bonus":18,"prize":1681434985,"winners":16},{"round":1254,"date":"2026-12-12","numbers":[24,33,36,39,41,43],"bonus":23,"prize":1465062394,"winners":20},{"round":1255,"date":"2026-12-19","numbers":[4,14,16,23,31,45],"bonus":27,"prize":2038660849,"winners":14}]}</script>
+<script src="/lotto.js?v=dc4070fe2543" defer></script>
+<script src="/results.js?v=2e631bf620f9" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -59,7 +63,7 @@
 <a href="/results/" aria-current="page">당첨번호</a></nav>
 <a class="language" lang="en" hreflang="en" href="/en/results/">English</a></div></header>
 <main class="wrap" id="main" tabindex="-1">
-<header class="page-intro"><h1>로또 당첨번호 회차별 조회</h1><form class="lookup" id="lookup"><label for="lookup-round">회차</label>
+<header class="page-intro"><h1>로또 당첨번호 회차별 조회</h1><form class="lookup" id="lookup" data-last-draw="1255"><label for="lookup-round">회차</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>조회</button></form></header>
     <section class="hero" aria-label="주간 로또 당첨번호">
       <div class="hero-copy">
@@ -77,12 +81,60 @@
     </section>
 
 <section class="card archive"><h2>지난 회차 당첨번호</h2>
-      <table><caption>회차를 눌러 동행복권에서 결과를 확인하세요.</caption><thead><tr><th scope="col">회차</th><th scope="col">당첨번호</th><th scope="col">보너스</th></tr></thead><tbody>
-      <tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253">제1253회</a><time datetime="2026-12-05">2026. 12. 05.</time></th><td><div class="archive-numbers"><span>6</span> <span>12</span> <span>16</span> <span>20</span> <span>32</span> <span>41</span></div></td><td>18</td></tr>
-<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252">제1252회</a><time datetime="2026-11-28">2026. 11. 28.</time></th><td><div class="archive-numbers"><span>9</span> <span>19</span> <span>23</span> <span>28</span> <span>33</span> <span>44</span></div></td><td>43</td></tr>
-<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251">제1251회</a><time datetime="2026-11-21">2026. 11. 21.</time></th><td><div class="archive-numbers"><span>14</span> <span>18</span> <span>19</span> <span>29</span> <span>40</span> <span>45</span></div></td><td>1</td></tr>
-      </tbody></table></section>
-<section class="guide"><h2>당첨번호 확인하기</h2><p>복권에 적힌 회차를 입력하고 ‘조회’를 누르세요. 앞의 숫자 6개가 당첨번호이고, 더하기 기호 뒤의 숫자가 보너스 번호예요. ‘1등 당첨금’을 펼치면 한 줄당 당첨금과 1등 당첨 건수를 볼 수 있어요.</p>
+<table><caption>회차를 누르면 등수별 당첨금과 당첨 건수를 볼 수 있어요.</caption>
+<thead><tr><th scope="col">회차</th><th scope="col">당첨번호</th><th scope="col">보너스</th></tr></thead>
+<tbody><tr><th scope="row"><a href="/results/1255/">제1255회</a>
+<time datetime="2026-12-19">2026. 12. 19.</time></th>
+<td><div class="archive-numbers"><span>4</span> <span>14</span> <span>16</span> <span>23</span> <span>31</span> <span>45</span></div></td><td>27</td></tr>
+<tr><th scope="row"><a href="/results/1254/">제1254회</a>
+<time datetime="2026-12-12">2026. 12. 12.</time></th>
+<td><div class="archive-numbers"><span>24</span> <span>33</span> <span>36</span> <span>39</span> <span>41</span> <span>43</span></div></td><td>23</td></tr>
+<tr><th scope="row"><a href="/results/1253/">제1253회</a>
+<time datetime="2026-12-05">2026. 12. 05.</time></th>
+<td><div class="archive-numbers"><span>6</span> <span>12</span> <span>16</span> <span>20</span> <span>32</span> <span>41</span></div></td><td>18</td></tr>
+<tr><th scope="row"><a href="/results/1252/">제1252회</a>
+<time datetime="2026-11-28">2026. 11. 28.</time></th>
+<td><div class="archive-numbers"><span>9</span> <span>19</span> <span>23</span> <span>28</span> <span>33</span> <span>44</span></div></td><td>43</td></tr>
+<tr><th scope="row"><a href="/results/1251/">제1251회</a>
+<time datetime="2026-11-21">2026. 11. 21.</time></th>
+<td><div class="archive-numbers"><span>14</span> <span>18</span> <span>19</span> <span>29</span> <span>40</span> <span>45</span></div></td><td>1</td></tr></tbody></table></section><section class="year-archive"><h2>연도별 당첨번호</h2>
+<div class="year-links"><a href="/results/year/2026/">2026년</a>
+<a href="/results/year/2025/">2025년</a>
+<a href="/results/year/2024/">2024년</a>
+<a href="/results/year/2023/">2023년</a>
+<a href="/results/year/2022/">2022년</a>
+<a href="/results/year/2021/">2021년</a>
+<a href="/results/year/2020/">2020년</a>
+<a href="/results/year/2019/">2019년</a>
+<a href="/results/year/2018/">2018년</a>
+<a href="/results/year/2017/">2017년</a>
+<a href="/results/year/2016/">2016년</a>
+<a href="/results/year/2015/">2015년</a>
+<a href="/results/year/2014/">2014년</a>
+<a href="/results/year/2013/">2013년</a>
+<a href="/results/year/2012/">2012년</a>
+<a href="/results/year/2011/">2011년</a>
+<a href="/results/year/2010/">2010년</a>
+<a href="/results/year/2009/">2009년</a>
+<a href="/results/year/2008/">2008년</a>
+<a href="/results/year/2007/">2007년</a>
+<a href="/results/year/2006/">2006년</a>
+<a href="/results/year/2005/">2005년</a>
+<a href="/results/year/2004/">2004년</a>
+<a href="/results/year/2003/">2003년</a>
+<a href="/results/year/2002/">2002년</a></div></section>
+<section class="guide"><h2>당첨번호 확인하기</h2><p>복권에 적힌 회차를 입력하고 ‘조회’를 누르세요. 앞의 숫자 6개가 당첨번호이고, 더하기 기호 뒤의 숫자가 보너스 번호예요. 지난 회차의 상세 페이지에서는 등수별 당첨금과 당첨 건수를 확인할 수 있어요.</p>
 <h3>자주 묻는 질문</h3><details><summary>추첨이 끝났는데 왜 결과가 안 보이나요?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>결과가 아직 올라오지 않았다면 이 화면을 보고 있는 동안 1분마다 다시 확인해요. 발표된 결과는 회차별로 6시간 동안 브라우저에 저장해요.</p></details>
 <details><summary>공식 결과는 어디서 확인하나요?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>당첨번호 아래의 ‘동행복권’을 누르세요. 추첨 전인 회차를 선택했다면 직전 회차의 결과가 열려요.</p></details></section>
-<noscript>번호를 뽑거나 당첨번호를 조회하려면 자바스크립트를 켜 주세요.</noscript></main><div class="notice" role="status" id="notice"></div></body></html>
+<noscript>번호를 뽑거나 당첨번호를 조회하려면 자바스크립트를 켜 주세요.</noscript></main>
+<div class="notice" role="status" id="notice"></div>
+<script>
+  const skip = document.querySelector("button.skip");
+  skip.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
+</script>
+</body></html>

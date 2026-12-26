@@ -3,9 +3,69 @@
   <channel>
     <title>로또픽 소식</title>
     <link>https://lottopick.dayrvia.com/</link>
-    <description>로또픽의 기능과 업데이트를 안내합니다.</description>
+    <description>로또 6/45 당첨번호와 로또픽 소식을 전합니다.</description>
     <language>ko-kr</language>
     <atom:link href="https://lottopick.dayrvia.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>로또 제1255회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1255/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1255/</guid>
+      <description>2026-12-19 추첨 · 당첨번호 4, 14, 16, 23, 31, 45 · 보너스 27</description>
+    </item>
+    <item>
+      <title>로또 제1254회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1254/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1254/</guid>
+      <description>2026-12-12 추첨 · 당첨번호 24, 33, 36, 39, 41, 43 · 보너스 23</description>
+    </item>
+    <item>
+      <title>로또 제1253회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1253/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1253/</guid>
+      <description>2026-12-05 추첨 · 당첨번호 6, 12, 16, 20, 32, 41 · 보너스 18</description>
+    </item>
+    <item>
+      <title>로또 제1252회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1252/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1252/</guid>
+      <description>2026-11-28 추첨 · 당첨번호 9, 19, 23, 28, 33, 44 · 보너스 43</description>
+    </item>
+    <item>
+      <title>로또 제1251회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1251/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1251/</guid>
+      <description>2026-11-21 추첨 · 당첨번호 14, 18, 19, 29, 40, 45 · 보너스 1</description>
+    </item>
+    <item>
+      <title>로또 제1250회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1250/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1250/</guid>
+      <description>2026-11-14 추첨 · 당첨번호 1, 5, 18, 23, 27, 28 · 보너스 8</description>
+    </item>
+    <item>
+      <title>로또 제1249회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1249/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1249/</guid>
+      <description>2026-11-07 추첨 · 당첨번호 2, 11, 16, 25, 34, 35 · 보너스 14</description>
+    </item>
+    <item>
+      <title>로또 제1248회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1248/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1248/</guid>
+      <description>2026-10-31 추첨 · 당첨번호 16, 18, 27, 36, 38, 42 · 보너스 22</description>
+    </item>
+    <item>
+      <title>로또 제1247회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1247/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1247/</guid>
+      <description>2026-10-24 추첨 · 당첨번호 8, 14, 21, 22, 42, 45 · 보너스 24</description>
+    </item>
+    <item>
+      <title>로또 제1246회 당첨번호</title>
+      <link>https://lottopick.dayrvia.com/results/1246/</link>
+      <guid isPermaLink="true">https://lottopick.dayrvia.com/results/1246/</guid>
+      <description>2026-10-17 추첨 · 당첨번호 16, 22, 23, 24, 27, 28 · 보너스 6</description>
+    </item>
     <item>
       <title>로또픽에서 로또 6/45 번호를 뽑고 당첨번호를 확인하세요</title>
       <link>https://lottopick.dayrvia.com/</link>

@@ -2,13 +2,6 @@
 
 (() => {
   const el = id => document.getElementById(id);
-  const skip = document.querySelector(".skip");
-  skip.addEventListener("click", event => {
-    event.preventDefault();
-    el("main").focus({preventScroll:true});
-    el("main").scrollIntoView({block:"start"});
-  });
-  skip.hidden = false;
   const en = document.documentElement.lang === "en";
   const copy = Lotto.copy();
   const drawLabel = round => Lotto.text(copy.drawNumber, {round});
@@ -22,7 +15,7 @@
 
   function cachedDraw(round) {
     const fallback = cache.get(round) || {
-      result: Lotto.snapshots.find(draw => draw.round === round),
+      result: copy.snapshots.find(draw => draw.round === round),
       checkedAt: 0, pending: false
     };
     try {
@@ -130,6 +123,10 @@
       event.preventDefault();
       const round = input.valueAsNumber;
       if (!Number.isInteger(round) || round < 1 || round > Lotto.calendar().current) return;
+      if (round <= Number(lookup.dataset.lastDraw)) {
+        location.assign(new URL(round + "/", location.href));
+        return;
+      }
       const select = el("round-select");
       if (![...select.options].some(o => Number(o.value) === round)) {
         select.querySelector("option[data-history]")?.remove();

@@ -55,7 +55,7 @@
         "description": "이번 주와 지난주 로또 당첨번호, 보너스 번호, 1등 당첨금을 확인하세요. 회차를 입력하면 과거 추첨 결과도 조회할 수 있습니다.",
         "heading": "로또 당첨번호 회차별 조회",
         "guide": "당첨번호 확인하기",
-        "usage": "복권에 적힌 회차를 입력하고 ‘조회’를 누르세요. 앞의 숫자 6개가 당첨번호이고, 더하기 기호 뒤의 숫자가 보너스 번호예요. ‘1등 당첨금’을 펼치면 한 줄당 당첨금과 1등 당첨 건수를 볼 수 있어요.",
+        "usage": "복권에 적힌 회차를 입력하고 ‘조회’를 누르세요. 앞의 숫자 6개가 당첨번호이고, 더하기 기호 뒤의 숫자가 보너스 번호예요. 지난 회차의 상세 페이지에서는 등수별 당첨금과 당첨 건수를 확인할 수 있어요.",
         "faq": [
           [
             "추첨이 끝났는데 왜 결과가 안 보이나요?",
@@ -73,7 +73,7 @@
         "description": "Look up Korean Lotto 6/45 winning numbers by draw number. See the bonus ball, draw date and first-prize payout in Korean won.",
         "heading": "Korean Lotto 6/45 draw results",
         "guide": "Check your ticket",
-        "usage": "Enter the draw number from your ticket and select “Look up.” The first six balls show the winning numbers. The ball after the plus sign is the bonus. Select “First prize” to see the number of winning lines and the payout per line in Korean won.",
+        "usage": "Enter the draw number from your ticket and select “Look up.” The first six balls show the winning numbers. The ball after the plus sign is the bonus. Each archived draw lists winning lines and the prize per line in Korean won for each tier.",
         "faq": [
           [
             "Why aren’t the results available yet?",
@@ -118,7 +118,7 @@
       "main": "당첨번호",
       "bonus": "보너스",
       "draw": "회차",
-      "archiveCaption": "회차를 눌러 동행복권에서 결과를 확인하세요.",
+      "archiveCaption": "회차를 누르면 등수별 당첨금과 당첨 건수를 볼 수 있어요.",
       "toolsNav": "로또 도구"
     },
     "en": {
@@ -151,7 +151,7 @@
       "main": "Winning numbers",
       "bonus": "Bonus",
       "draw": "Draw",
-      "archiveCaption": "Select a draw number to view the official results.",
+      "archiveCaption": "Select a draw to see prizes and winning lines by tier.",
       "toolsNav": "Lotto tools"
     }
   },
@@ -224,7 +224,7 @@
   },
   "rss": {
     "title": "로또픽 소식",
-    "description": "로또픽의 기능과 업데이트를 안내합니다.",
+    "description": "로또 6/45 당첨번호와 로또픽 소식을 전합니다.",
     "itemTitle": "로또픽에서 로또 6/45 번호를 뽑고 당첨번호를 확인하세요",
     "itemDescription": "1부터 45까지 중 서로 다른 번호 6개를 무작위로 뽑습니다. 한 번에 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다."
   }

@@ -5,6 +5,10 @@
   function redirectPageFragment() {
     const routes = {"generator":"/en/","results":"/en/results/","check":"/en/results/","en":"/en/","en/results":"/en/results/","en/check":"/en/results/"};
     const key = location.hash.slice(1).replace(/^\/|\/$/g, "");
+    const draw = key.match(/^(en\/)?(?:results\/)?([1-9]\d{0,5})$/);
+    if (draw && Number(draw[2]) <= 1255) {
+      routes[key] = (draw[1] ? routes["en/results"] : routes.results) + draw[2] + "/";
+    }
     if (!Object.hasOwn(routes, key)) return;
     const url = routes[key] + location.search;
     if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
@@ -39,11 +43,11 @@
 <meta property="og:title" content="Korean Lotto 6/45 Winning Numbers &amp; Draw Results | LottoPick"><meta property="og:description" content="Look up Korean Lotto 6/45 winning numbers by draw number. See the bonus ball, draw date and first-prize payout in Korean won.">
 <meta property="og:locale" content="en_US"><meta property="og:url" content="https://lottopick.dayrvia.com/en/results/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a5cde52d4ffc">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Korean Lotto 6/45 draw results","description":"Look up Korean Lotto 6/45 winning numbers by draw number. See the bonus ball, draw date and first-prize payout in Korean won.","url":"https://lottopick.dayrvia.com/en/results/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"citation":["https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251"]}</script>
-<script id="site-copy" type="application/json">{"bonus":"Bonus","drawNumber":"Draw {round}","dateDrawn":"{date} (KST)","dateScheduled":"{date} (KST) · Upcoming","prizeAmount":"₩{amount} per line · {winners} winning lines","prizeAmountOne":"₩{amount} per line · {winners} winning line","scheduled":"The draw takes place on Saturday at around 8:35 PM KST.","loading":"Loading results…","pending":"Results aren’t available yet. Checking every minute.","resultError":"Couldn’t load the results.","retry":"Try again","thisWeek":"This week","lastWeek":"Last week","twoWeeksAgo":"Two weeks ago","lookupError":"Enter a draw number from 1 to {max}."}</script>
-<script src="/lotto.js?v=a07881769bd0" defer></script>
-<script src="/results.js?v=b5b91c2d1522" defer></script>
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a84ba0ac4a3c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Korean Lotto 6/45 draw results","description":"Look up Korean Lotto 6/45 winning numbers by draw number. See the bonus ball, draw date and first-prize payout in Korean won.","url":"https://lottopick.dayrvia.com/en/results/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"citation":["https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1254","https://www.dhlottery.co.kr/lt645/result?ltEpsd=1255"]}</script>
+<script id="site-copy" type="application/json">{"bonus":"Bonus","drawNumber":"Draw {round}","dateDrawn":"{date} (KST)","dateScheduled":"{date} (KST) · Upcoming","prizeAmount":"₩{amount} per line · {winners} winning lines","prizeAmountOne":"₩{amount} per line · {winners} winning line","scheduled":"The draw takes place on Saturday at around 8:35 PM KST.","loading":"Loading results…","pending":"Results aren’t available yet. Checking every minute.","resultError":"Couldn’t load the results.","retry":"Try again","thisWeek":"This week","lastWeek":"Last week","twoWeeksAgo":"Two weeks ago","lookupError":"Enter a draw number from 1 to {max}.","snapshots":[{"round":1253,"date":"2026-12-05","numbers":[6,12,16,20,32,41],"bonus":18,"prize":1681434985,"winners":16},{"round":1254,"date":"2026-12-12","numbers":[24,33,36,39,41,43],"bonus":23,"prize":1465062394,"winners":20},{"round":1255,"date":"2026-12-19","numbers":[4,14,16,23,31,45],"bonus":27,"prize":2038660849,"winners":14}]}</script>
+<script src="/lotto.js?v=dc4070fe2543" defer></script>
+<script src="/results.js?v=2e631bf620f9" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -59,7 +63,7 @@
 <a href="/en/results/" aria-current="page">Draw results</a></nav>
 <a class="language" lang="ko" hreflang="ko" href="/results/">한국어</a></div></header>
 <main class="wrap" id="main" tabindex="-1">
-<header class="page-intro"><h1>Korean Lotto 6/45 draw results</h1><form class="lookup" id="lookup"><label for="lookup-round">Draw number</label>
+<header class="page-intro"><h1>Korean Lotto 6/45 draw results</h1><form class="lookup" id="lookup" data-last-draw="1255"><label for="lookup-round">Draw number</label>
       <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>Look up</button></form></header>
     <section class="hero" aria-label="Korean Lotto draw results">
       <div class="hero-copy">
@@ -77,12 +81,60 @@
     </section>
 
 <section class="card archive"><h2>Past draws</h2>
-      <table><caption>Select a draw number to view the official results.</caption><thead><tr><th scope="col">Draw</th><th scope="col">Winning numbers</th><th scope="col">Bonus</th></tr></thead><tbody>
-      <tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1253">Draw 1253</a><time datetime="2026-12-05">Dec 5, 2026</time></th><td><div class="archive-numbers"><span>6</span> <span>12</span> <span>16</span> <span>20</span> <span>32</span> <span>41</span></div></td><td>18</td></tr>
-<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1252">Draw 1252</a><time datetime="2026-11-28">Nov 28, 2026</time></th><td><div class="archive-numbers"><span>9</span> <span>19</span> <span>23</span> <span>28</span> <span>33</span> <span>44</span></div></td><td>43</td></tr>
-<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=1251">Draw 1251</a><time datetime="2026-11-21">Nov 21, 2026</time></th><td><div class="archive-numbers"><span>14</span> <span>18</span> <span>19</span> <span>29</span> <span>40</span> <span>45</span></div></td><td>1</td></tr>
-      </tbody></table></section>
-<section class="guide"><h2>Check your ticket</h2><p>Enter the draw number from your ticket and select “Look up.” The first six balls show the winning numbers. The ball after the plus sign is the bonus. Select “First prize” to see the number of winning lines and the payout per line in Korean won.</p>
+<table><caption>Select a draw to see prizes and winning lines by tier.</caption>
+<thead><tr><th scope="col">Draw</th><th scope="col">Winning numbers</th><th scope="col">Bonus</th></tr></thead>
+<tbody><tr><th scope="row"><a href="/en/results/1255/">Draw 1255</a>
+<time datetime="2026-12-19">Dec 19, 2026</time></th>
+<td><div class="archive-numbers"><span>4</span> <span>14</span> <span>16</span> <span>23</span> <span>31</span> <span>45</span></div></td><td>27</td></tr>
+<tr><th scope="row"><a href="/en/results/1254/">Draw 1254</a>
+<time datetime="2026-12-12">Dec 12, 2026</time></th>
+<td><div class="archive-numbers"><span>24</span> <span>33</span> <span>36</span> <span>39</span> <span>41</span> <span>43</span></div></td><td>23</td></tr>
+<tr><th scope="row"><a href="/en/results/1253/">Draw 1253</a>
+<time datetime="2026-12-05">Dec 5, 2026</time></th>
+<td><div class="archive-numbers"><span>6</span> <span>12</span> <span>16</span> <span>20</span> <span>32</span> <span>41</span></div></td><td>18</td></tr>
+<tr><th scope="row"><a href="/en/results/1252/">Draw 1252</a>
+<time datetime="2026-11-28">Nov 28, 2026</time></th>
+<td><div class="archive-numbers"><span>9</span> <span>19</span> <span>23</span> <span>28</span> <span>33</span> <span>44</span></div></td><td>43</td></tr>
+<tr><th scope="row"><a href="/en/results/1251/">Draw 1251</a>
+<time datetime="2026-11-21">Nov 21, 2026</time></th>
+<td><div class="archive-numbers"><span>14</span> <span>18</span> <span>19</span> <span>29</span> <span>40</span> <span>45</span></div></td><td>1</td></tr></tbody></table></section><section class="year-archive"><h2>Results by year</h2>
+<div class="year-links"><a href="/en/results/year/2026/">2026</a>
+<a href="/en/results/year/2025/">2025</a>
+<a href="/en/results/year/2024/">2024</a>
+<a href="/en/results/year/2023/">2023</a>
+<a href="/en/results/year/2022/">2022</a>
+<a href="/en/results/year/2021/">2021</a>
+<a href="/en/results/year/2020/">2020</a>
+<a href="/en/results/year/2019/">2019</a>
+<a href="/en/results/year/2018/">2018</a>
+<a href="/en/results/year/2017/">2017</a>
+<a href="/en/results/year/2016/">2016</a>
+<a href="/en/results/year/2015/">2015</a>
+<a href="/en/results/year/2014/">2014</a>
+<a href="/en/results/year/2013/">2013</a>
+<a href="/en/results/year/2012/">2012</a>
+<a href="/en/results/year/2011/">2011</a>
+<a href="/en/results/year/2010/">2010</a>
+<a href="/en/results/year/2009/">2009</a>
+<a href="/en/results/year/2008/">2008</a>
+<a href="/en/results/year/2007/">2007</a>
+<a href="/en/results/year/2006/">2006</a>
+<a href="/en/results/year/2005/">2005</a>
+<a href="/en/results/year/2004/">2004</a>
+<a href="/en/results/year/2003/">2003</a>
+<a href="/en/results/year/2002/">2002</a></div></section>
+<section class="guide"><h2>Check your ticket</h2><p>Enter the draw number from your ticket and select “Look up.” The first six balls show the winning numbers. The ball after the plus sign is the bonus. Each archived draw lists winning lines and the prize per line in Korean won for each tier.</p>
 <h3>Frequently asked questions</h3><details><summary>Why aren’t the results available yet?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>If the draw is over but the results haven’t been published, this page checks every minute while the tab is visible. Your browser stores each draw’s results for six hours.</p></details>
 <details><summary>Where can I check the official results?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Select “Official results” below the numbers to visit the lottery operator’s website. If you choose an upcoming draw, the link opens the most recent results.</p></details></section>
-<noscript>Turn on JavaScript to generate numbers or look up draw results.</noscript></main><div class="notice" role="status" id="notice"></div></body></html>
+<noscript>Turn on JavaScript to generate numbers or look up draw results.</noscript></main>
+<div class="notice" role="status" id="notice"></div>
+<script>
+  const skip = document.querySelector("button.skip");
+  skip.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
+</script>
+</body></html>

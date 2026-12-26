@@ -2,6 +2,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import {archiveFor, officialUrl} from "./archive.mjs";
+import {readDraws} from "./draws.mjs";
 import Lotto from "../dist/lotto.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -19,7 +21,7 @@ const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&qu
 const template = name => readFileSync(join(root, "site", name + ".html"), "utf8");
 const scriptJson = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 // URL fragments never reach the server. Only redirect known page names.
-function legacyPageLinks(lang, pages) {
+function legacyPageLinks(lang, pages, lastDraw) {
   const routes = {
     generator: pathFor(lang, pages.generator),
     results: pathFor(lang, pages.results),
@@ -32,6 +34,10 @@ function legacyPageLinks(lang, pages) {
   function redirectPageFragment() {
     const routes = ${scriptJson(routes)};
     const key = location.hash.slice(1).replace(/^\\/|\\/$/g, "");
+    const draw = key.match(/^(en\\/)?(?:results\\/)?([1-9]\\d{0,5})$/);
+    if (draw && Number(draw[2]) <= ${lastDraw}) {
+      routes[key] = (draw[1] ? routes["en/results"] : routes.results) + draw[2] + "/";
+    }
     if (!Object.hasOwn(routes, key)) return;
     const url = routes[key] + location.search;
     if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
@@ -82,36 +88,37 @@ const render = (html, copy) => html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
 export function buildSite({labels, pages, messages, rss}) {
   const files = new Map();
   const urls = [];
+  const draws = readDraws();
+  const snapshots = draws.slice(-3).filter(d => d.divisions[0]).map(({divisions, ...draw}) =>
+    ({...draw, prize: divisions[0][0], winners: divisions[0][1]}));
+  const css = assetUrl("style.css");
+  const js = Object.fromEntries(["lotto", "app", "results"].map(name => [name, assetUrl(name + ".js")]));
+  const verify = process.env.GOOGLE_SITE_VERIFICATION;
   for (const lang of languages) {
     const other = lang === "ko" ? "en" : "ko";
-    for (const [feature, page] of Object.entries(pages)) {
-      const c = page[lang], l = labels[lang], path = pathFor(lang, page), url = origin + path;
-      const isGenerator = feature === "generator";
-      const scripts = ["lotto", ...(isGenerator ? ["app"] : []), "results"];
+    const l = labels[lang];
+    const base = pathFor(lang, pages.results);
+    const archive = archiveFor(lang, l, messages[lang], base, draws, esc);
+
+    function addPage(page, c, body, extraSchema) {
+      const path = pathFor(lang, page);
+      const url = origin + path;
+      const isGenerator = page === pages.generator;
+      const interactive = isGenerator || page === pages.results;
+      const scripts = interactive ? ["lotto", ...(isGenerator ? ["app"] : []), "results"] : [];
       const nav = Object.values(pages).map(p => `<a href="${pathFor(lang,p)}"${p === page ? ' aria-current="page"' : ''}>${esc(p[lang].nav)}</a>`).join("\n");
-      const verify = process.env.GOOGLE_SITE_VERIFICATION;
-      const archive = feature === "results" ? `<section class="card archive"><h2>${esc(l.archived)}</h2>
-      <table><caption>${esc(l.archiveCaption)}</caption><thead><tr><th scope="col">${esc(l.draw)}</th><th scope="col">${esc(l.main)}</th><th scope="col">${esc(l.bonus)}</th></tr></thead><tbody>
-      ${Lotto.snapshots.map(r => `<tr><th scope="row"><a href="https://www.dhlottery.co.kr/lt645/result?ltEpsd=${r.round}">${esc(Lotto.text(messages[lang].drawNumber,{round:r.round}))}</a><time datetime="${r.date}">${Lotto.drawDate(r.date,lang)}</time></th><td><div class="archive-numbers">${r.numbers.map(n => `<span>${n}</span>`).join(" ")}</div></td><td>${r.bonus}</td></tr>`).join("\n")}
-      </tbody></table></section>` : "";
-      const lookup = `<form class="lookup" id="lookup"><label for="lookup-round">${esc(l.lookup)}</label>
-      <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${esc(l.search)}</button></form>`;
       const schema = {"@context":"https://schema.org","@type":"WebPage",name:c.heading,description:c.description,url,inLanguage:lang,
-        isPartOf:{"@type":"WebSite","@id":origin+"/#website",url:origin+"/",name:labels.ko.brand,alternateName:labels.en.brand}};
-      if (isGenerator) {
-        schema.mainEntity = {"@type":"WebApplication", name:c.heading, url, inLanguage:lang, applicationCategory:"UtilitiesApplication", operatingSystem:"Web", isAccessibleForFree:true, description:c.description};
-      } else {
-        schema.citation = Lotto.snapshots.map(r => "https://www.dhlottery.co.kr/lt645/result?ltEpsd=" + r.round);
-      }
+        isPartOf:{"@type":"WebSite","@id":origin+"/#website",url:origin+"/",name:labels.ko.brand,alternateName:labels.en.brand},
+        ...extraSchema};
       const html = `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-${legacyPageLinks(lang, pages)}
+${interactive ? legacyPageLinks(lang, pages, draws.length) : ""}
 ${googleAnalytics}
 ${adSenseScript}
 <title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}">
 <link rel="canonical" href="${url}">
-${languages.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin + pathFor(k,page)}">`).join("\n")}
+${languages.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin + pathFor(k, page)}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${origin + pathFor("en",page)}">
 <meta name="naver-site-verification" content="b88d51c26ca1523037550cfbd25bbb2ce44bfdd6">
 <meta name="msvalidate.01" content="1B679955FB88C4882191A16103CA7FAA">
@@ -120,32 +127,83 @@ ${verify ? `<meta name="google-site-verification" content="${esc(verify)}">` : "
 <meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}">
 <meta property="og:locale" content="${lang === "ko" ? "ko_KR" : "en_US"}"><meta property="og:url" content="${url}">
 <link rel="alternate" type="application/rss+xml" title="${esc(rss.title)}" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="${assetUrl("style.css")}">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="${css}">
 <script type="application/ld+json">${scriptJson(schema)}</script>
-<script id="site-copy" type="application/json">${scriptJson(clientCopy(l, messages[lang], isGenerator))}</script>
-${scripts.map(s=>`<script src="${assetUrl(s + ".js")}" defer></script>`).join("\n")}
+${interactive ? `<script id="site-copy" type="application/json">${scriptJson({...clientCopy(l, messages[lang], isGenerator), snapshots})}</script>` : ""}
+${scripts.map(s=>`<script src="${js[s]}" defer></script>`).join("\n")}
 </head><body>
 <button type="button" class="skip" hidden>${esc(l.skip)}</button>
 <noscript><a class="skip" href="#main">${esc(l.skip)}</a></noscript>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="${pathFor(lang,pages.generator)}"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-clover"/></svg></span>${esc(l.brand)}</a>
 <nav class="tool-links" aria-label="${esc(l.toolsNav)}">${nav}</nav>
-<a class="language" lang="${other}" hreflang="${other}" href="${pathFor(other,page)}">${other === "en" ? "English" : "한국어"}</a></div></header>
+<a class="language" lang="${other}" hreflang="${other}" href="${pathFor(other, page)}">${other === "en" ? "English" : "한국어"}</a></div></header>
 <main class="wrap" id="main" tabindex="-1">
-${isGenerator ? "" : `<header class="page-intro"><h1>${esc(c.heading)}</h1>${lookup}</header>`}
-${render(hero,l)}
-${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive}
-<section class="guide"><h2>${esc(c.guide)}</h2><p>${esc(c.usage)}</p>
-<h3>${esc(l.faq)}</h3>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>${esc(a)}</p></details>`).join("\n")}</section>
-<noscript>${esc(l.fallback)}</noscript></main><div class="notice" role="status" id="notice"></div></body></html>\n`;
+${body}</main>
+${interactive ? '<div class="notice" role="status" id="notice"></div>' : ""}
+<script>
+  const skip = document.querySelector("button.skip");
+  skip.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
+</script>
+</body></html>\n`;
       files.set(path + "index.html", html.replace("<body>", () => "<body>" + usedSymbols(html)));
       urls.push(url);
+    }
+
+    for (const [feature, page] of Object.entries(pages)) {
+      const c = page[lang];
+      const isGenerator = feature === "generator";
+      const lookup = `<form class="lookup" id="lookup" data-last-draw="${draws.length}"><label for="lookup-round">${esc(l.lookup)}</label>
+      <input id="lookup-round" type="number" inputmode="numeric" min="1" step="1" required><button>${esc(l.search)}</button></form>`;
+      const body = `${isGenerator ? "" : `<header class="page-intro"><h1>${esc(c.heading)}</h1>${lookup}</header>`}
+${render(hero,l)}
+${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive.index()}
+<section class="guide"><h2>${esc(c.guide)}</h2><p>${esc(c.usage)}</p>
+<h3>${esc(l.faq)}</h3>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>${esc(a)}</p></details>`).join("\n")}</section>
+<noscript>${esc(l.fallback)}</noscript>`;
+      const schema = isGenerator ? {
+        mainEntity: {"@type":"WebApplication", name:c.heading, url:origin + pathFor(lang, page), inLanguage:lang,
+          applicationCategory:"UtilitiesApplication", operatingSystem:"Web", isAccessibleForFree:true, description:c.description}
+      } : {citation: draws.slice(-5).map(r => officialUrl(r.round))};
+      addPage(page, c, body, schema);
+    }
+
+    for (const entry of archive.pages()) {
+      const page = {slug: entry.path.slice(pathFor(lang, pages.generator).length)};
+      const links = [{name: pages.results[lang].nav, path: base},
+        {name: archive.yearName(entry.year), path: archive.yearPath(entry.year)}];
+      if (entry.round) links.push({name: Lotto.text(messages[lang].drawNumber, {round: entry.round}), path: entry.path});
+      const crumbs = links.map(({name, path}) => path === entry.path
+        ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${path}">${esc(name)}</a>`);
+      const body = `<nav class="breadcrumbs" aria-label="${lang === "ko" ? "현재 위치" : "Breadcrumb"}">${crumbs.join('<span aria-hidden="true">/</span>')}</nav>
+<header class="page-intro"><h1>${esc(entry.heading)}</h1></header>
+${entry.body}`;
+      const breadcrumb = {"@type":"BreadcrumbList",itemListElement:links.map(({name, path}, i) =>
+        ({"@type":"ListItem",position:i + 1,name,item:origin + path}))};
+      const schema = {breadcrumb};
+      if (entry.source) schema.citation = entry.source;
+      const title = entry.heading + " | " + l.brand;
+      addPage(page, {...entry, title}, body, schema);
     }
   }
   files.set("/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url=>`  <url><loc>${url}</loc></url>`).join("\n")}
 </urlset>\n`);
-  files.set("/rss.xml", render(template("rss.xml"), rss));
+  const recent = draws.slice(-10).reverse().map(({round, numbers, bonus, date}) => {
+    const url = origin + pathFor("ko", pages.results) + round + "/";
+    return `    <item>
+      <title>로또 제${round}회 당첨번호</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <description>${date} 추첨 · 당첨번호 ${numbers.join(", ")} · 보너스 ${bonus}</description>
+    </item>`;
+  });
+  files.set("/rss.xml", render(template("rss.xml"), rss).replace("    <item>", () => recent.join("\n") + "\n    <item>"));
   files.set("/ads.txt", `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`);
   return files;
 }

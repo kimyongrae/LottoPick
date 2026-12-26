@@ -5,6 +5,10 @@
   function redirectPageFragment() {
     const routes = {"generator":"/en/","results":"/en/results/","check":"/en/results/","en":"/en/","en/results":"/en/results/","en/check":"/en/results/"};
     const key = location.hash.slice(1).replace(/^\/|\/$/g, "");
+    const draw = key.match(/^(en\/)?(?:results\/)?([1-9]\d{0,5})$/);
+    if (draw && Number(draw[2]) <= 1255) {
+      routes[key] = (draw[1] ? routes["en/results"] : routes.results) + draw[2] + "/";
+    }
     if (!Object.hasOwn(routes, key)) return;
     const url = routes[key] + location.search;
     if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
@@ -39,12 +43,12 @@
 <meta property="og:title" content="Korean Lotto 6/45 Number Generator | LottoPick"><meta property="og:description" content="Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG.">
 <meta property="og:locale" content="en_US"><meta property="og:url" content="https://lottopick.dayrvia.com/en/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a5cde52d4ffc">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a84ba0ac4a3c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Korean Lotto 6/45 number generator","description":"Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG.","url":"https://lottopick.dayrvia.com/en/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"mainEntity":{"@type":"WebApplication","name":"Korean Lotto 6/45 number generator","url":"https://lottopick.dayrvia.com/en/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"description":"Generate up to 20 lines for Korea’s Lotto 6/45. Each line has six distinct numbers from 1 to 45. Download your picks as an Excel sheet or PNG."}}</script>
-<script id="site-copy" type="application/json">{"bonus":"Bonus","brand":"LottoPick","generate":"Generate 1 line","more":"Show more","zero":"0 lines","quantityOne":"{count} line","quantityMany":"{count} lines","generateMany":"Generate {quantity}","generateInvalid":"Generate","generated":"Generated {quantity}.","cleared":"Picks cleared.","kakaoSave":"KakaoTalk doesn’t support Excel or PNG downloads. Open this page in a browser such as Chrome or Safari to save your picks.","saveError":"Couldn’t create the file. Select the same format to try again.","fileName":"LottoPick_{count}_{date}","drawNumber":"Draw {round}","dateDrawn":"{date} (KST)","dateScheduled":"{date} (KST) · Upcoming","prizeAmount":"₩{amount} per line · {winners} winning lines","scheduled":"The draw takes place on Saturday at around 8:35 PM KST.","loading":"Loading results…","pending":"Results aren’t available yet. Checking every minute.","resultError":"Couldn’t load the results.","retry":"Try again","thisWeek":"This week","lastWeek":"Last week","twoWeeksAgo":"Two weeks ago","sheetTitle":"LottoPick  |  My picks","sheetName":"My picks","sheetColumn":"Number {index}","sheetSummary":"{count} lines   ·   Newest first   ·   {date} KST","pngTitle":"My picks","pngCount":"{count} lines","prizeAmountOne":"₩{amount} per line · {winners} winning line","sheetSummaryOne":"{count} line   ·   {date} KST","pngCountOne":"{count} line","quantityError":"Enter a whole number from 1 to {max}.","lookupError":"Enter a draw number from 1 to {max}."}</script>
-<script src="/lotto.js?v=a07881769bd0" defer></script>
+<script id="site-copy" type="application/json">{"bonus":"Bonus","brand":"LottoPick","generate":"Generate 1 line","more":"Show more","zero":"0 lines","quantityOne":"{count} line","quantityMany":"{count} lines","generateMany":"Generate {quantity}","generateInvalid":"Generate","generated":"Generated {quantity}.","cleared":"Picks cleared.","kakaoSave":"KakaoTalk doesn’t support Excel or PNG downloads. Open this page in a browser such as Chrome or Safari to save your picks.","saveError":"Couldn’t create the file. Select the same format to try again.","fileName":"LottoPick_{count}_{date}","drawNumber":"Draw {round}","dateDrawn":"{date} (KST)","dateScheduled":"{date} (KST) · Upcoming","prizeAmount":"₩{amount} per line · {winners} winning lines","scheduled":"The draw takes place on Saturday at around 8:35 PM KST.","loading":"Loading results…","pending":"Results aren’t available yet. Checking every minute.","resultError":"Couldn’t load the results.","retry":"Try again","thisWeek":"This week","lastWeek":"Last week","twoWeeksAgo":"Two weeks ago","sheetTitle":"LottoPick  |  My picks","sheetName":"My picks","sheetColumn":"Number {index}","sheetSummary":"{count} lines   ·   Newest first   ·   {date} KST","pngTitle":"My picks","pngCount":"{count} lines","prizeAmountOne":"₩{amount} per line · {winners} winning line","sheetSummaryOne":"{count} line   ·   {date} KST","pngCountOne":"{count} line","quantityError":"Enter a whole number from 1 to {max}.","lookupError":"Enter a draw number from 1 to {max}.","snapshots":[{"round":1253,"date":"2026-12-05","numbers":[6,12,16,20,32,41],"bonus":18,"prize":1681434985,"winners":16},{"round":1254,"date":"2026-12-12","numbers":[24,33,36,39,41,43],"bonus":23,"prize":1465062394,"winners":20},{"round":1255,"date":"2026-12-19","numbers":[4,14,16,23,31,45],"bonus":27,"prize":2038660849,"winners":14}]}</script>
+<script src="/lotto.js?v=dc4070fe2543" defer></script>
 <script src="/app.js?v=33b0bbc7753f" defer></script>
-<script src="/results.js?v=b5b91c2d1522" defer></script>
+<script src="/results.js?v=2e631bf620f9" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -110,4 +114,15 @@
 <h3>Frequently asked questions</h3><details><summary>How do I generate numbers?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Choose how many lines you want, then select Generate. Each line shows six numbers picked at random from 1 to 45, listed from lowest to highest.</p></details>
 <details><summary>Can a number appear more than once?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>The six numbers on each line are always different. Two lines can share numbers or even match exactly.</p></details>
 <details><summary>What if I generate more than 20 lines?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>New lines replace the oldest ones once you reach 20. Save the picks you want to keep before generating more.</p></details></section>
-<noscript>Turn on JavaScript to generate numbers or look up draw results.</noscript></main><div class="notice" role="status" id="notice"></div></body></html>
+<noscript>Turn on JavaScript to generate numbers or look up draw results.</noscript></main>
+<div class="notice" role="status" id="notice"></div>
+<script>
+  const skip = document.querySelector("button.skip");
+  skip.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
+</script>
+</body></html>

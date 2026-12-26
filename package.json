@@ -2,6 +2,7 @@
   "name": "lottopick",
   "private": true,
   "scripts": {
+    "update:draws": "node site/draws.mjs && npm run build",
     "build": "node site/build.mjs",
     "preview": "node site/preview.mjs",
     "edit:copy": "node site/editor/server.mjs",

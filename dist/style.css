@@ -230,4 +230,38 @@ main.wrap { padding-block: 20px 40px }
   .win-balls .ball { width: 10cqi }
   .exports .icon { display: none }
   .archive td:nth-child(2) { width: auto }
+  .archive-numbers { font-size: .82rem; column-gap: 3px }
+}
+
+/* Draw archives */
+.breadcrumbs, .adjacent, .year-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px }
+.breadcrumbs { font-size: .94rem; color: var(--muted); margin: -8px 0 6px }
+.breadcrumbs a, .adjacent a, .year-links a, .draw-summary a {
+  display: inline-flex; align-items: center; min-height: 44px; color: #5334a8; font-weight: 600;
+}
+.breadcrumbs a:hover, .adjacent a:hover, .year-links a:hover { text-decoration: underline }
+.year-archive { margin-top: 24px }
+.year-links { gap: 6px; margin-top: 12px }
+.year-links a { justify-content: center; padding: 0 12px; border-radius: 8px; background: var(--soft) }
+.draw-summary { padding: 20px var(--gutter) 8px }
+.draw-summary time { display: block; color: #f2edff; font-weight: 600; margin-bottom: 12px }
+.draw-summary .win-balls { max-width: 520px }
+.draw-summary a { color: white; gap: 4px; margin-top: 6px; text-decoration: underline; font-size: .9rem }
+.draw-summary .icon { width: 14px; height: 14px }
+.payouts table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+.payouts caption { text-align: left; font-size: 1.17rem; font-weight: 700; margin-bottom: 14px }
+.payouts :is(th,td) { padding: 13px 10px; text-align: right }
+.payouts th:first-child { text-align: left }
+.payouts thead { background: #f5f3fa; color: #564e69; font-size: .92rem }
+.payouts tr + tr { border-top: 1px solid var(--line) }
+.payouts tbody tr:first-child { color: #5334a8; font-weight: 700 }
+.adjacent { justify-content: space-between; margin-top: 12px }
+@media (max-width: 540px) {
+  .draw-summary { padding-block: 16px 6px }
+  .payouts { padding-inline: 12px }
+  .payouts :is(th,td) { padding-inline: 4px; font-size: .9rem }
+  .payouts thead th { font-size: .8rem }
+  .year-links { display: grid; grid-template-columns: repeat(4, 1fr) }
+  .year-links a { padding-inline: 2px; font-size: .92rem }
+  .adjacent { font-size: .85rem; gap: 4px }
 }

@@ -11,13 +11,6 @@ const Lotto = (() => {
     ["#ffcf4f", "#574000"], ["#74bcfa", "#153f61"], ["#ff959a", "#6b202d"],
     ["#b2b6c3", "#353948"], ["#79d1a4", "#154d39"]
   ];
-  // Verified published results keep the matching weeks usable offline.
-  const snapshots = [
-    { round: 1253, date: "2026-12-05", numbers: [6,12,16,20,32,41], bonus: 18, prize: 1681434985, winners: 16 },
-    { round: 1252, date: "2026-11-28", numbers: [9,19,23,28,33,44], bonus: 43, prize: 1759099758, winners: 16 },
-    { round: 1251, date: "2026-11-21", numbers: [14,18,19,29,40,45], bonus: 1, prize: 2068843286, winners: 14 }
-  ];
-
   function calendar(now = Date.now()) {
     const koreanDay = Math.floor((now + koreaOffset) / day) * day;
     const mondayIndex = (new Date(koreanDay).getUTCDay() + 6) % 7;
@@ -104,7 +97,7 @@ const Lotto = (() => {
   let pageCopy;
   const copy = () => pageCopy ??= JSON.parse(document.getElementById("site-copy").textContent);
   const text = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
-  return {copy, text, calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, sheetDate, drawDate, validateNumber, letter,
+  return {copy, text, calendar, dateOf, validResult, createBatch, fetchResult, stamp, sheetDate, drawDate, validateNumber, letter,
     color: n => colorNames[colorIndex(n)], colors: n => palette[colorIndex(n)]};
 })();
 

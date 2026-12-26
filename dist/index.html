@@ -5,6 +5,10 @@
   function redirectPageFragment() {
     const routes = {"generator":"/","results":"/results/","check":"/results/","en":"/en/","en/results":"/en/results/","en/check":"/en/results/"};
     const key = location.hash.slice(1).replace(/^\/|\/$/g, "");
+    const draw = key.match(/^(en\/)?(?:results\/)?([1-9]\d{0,5})$/);
+    if (draw && Number(draw[2]) <= 1255) {
+      routes[key] = (draw[1] ? routes["en/results"] : routes.results) + draw[2] + "/";
+    }
     if (!Object.hasOwn(routes, key)) return;
     const url = routes[key] + location.search;
     if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
@@ -39,12 +43,12 @@
 <meta property="og:title" content="로또 번호 뽑기 · 6/45 번호 생성기 | 로또픽"><meta property="og:description" content="로또 번호 뽑기를 무료로 해보세요. 1부터 45까지 숫자 6개를 무작위로 뽑아 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다.">
 <meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://lottopick.dayrvia.com/">
 <link rel="alternate" type="application/rss+xml" title="로또픽 소식" href="/rss.xml">
-<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a5cde52d4ffc">
+<link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=a84ba0ac4a3c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"로또 6/45 번호 생성기","description":"로또 번호 뽑기를 무료로 해보세요. 1부터 45까지 숫자 6개를 무작위로 뽑아 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다.","url":"https://lottopick.dayrvia.com/","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://lottopick.dayrvia.com/#website","url":"https://lottopick.dayrvia.com/","name":"로또픽","alternateName":"LottoPick"},"mainEntity":{"@type":"WebApplication","name":"로또 6/45 번호 생성기","url":"https://lottopick.dayrvia.com/","inLanguage":"ko","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"description":"로또 번호 뽑기를 무료로 해보세요. 1부터 45까지 숫자 6개를 무작위로 뽑아 최대 20개 조합을 만들고 엑셀이나 PNG로 저장할 수 있습니다."}}</script>
-<script id="site-copy" type="application/json">{"bonus":"보너스","brand":"로또픽","generate":"번호 1개 뽑기","more":"더보기","zero":"0개","quantityOne":"{count}개","quantityMany":"{count}개","generateMany":"번호 {count}개 뽑기","generateInvalid":"번호 뽑기","generated":"번호 {count}개를 뽑았어요.","cleared":"뽑은 번호를 모두 지웠어요.","kakaoSave":"카카오톡에서는 엑셀이나 PNG로 저장할 수 없어요. 저장하려면 크롬이나 사파리에서 이 페이지를 열어 주세요.","saveError":"파일을 만들지 못했어요. 저장 버튼을 다시 눌러 주세요.","fileName":"로또픽_번호표_{count}개_{date}","drawNumber":"제{round}회","dateDrawn":"{date} (토)","dateScheduled":"{date} (토) 예정","prizeAmount":"한 줄당 {amount}원 · 1등 {winners}건","scheduled":"토요일 오후 8시 35분경 추첨해요.","loading":"당첨번호를 확인하고 있어요.","pending":"결과가 올라올 때까지 1분마다 확인해요.","resultError":"결과를 불러오지 못했어요.","retry":"다시 조회","thisWeek":"이번 주","lastWeek":"지난주","twoWeeksAgo":"지지난주","sheetTitle":"로또픽  |  나의 로또 번호표","sheetName":"로또픽 번호표","sheetColumn":"번호 {index}","sheetSummary":"총 {count}개   ·   최근에 뽑은 순   ·   {date} 저장","pngTitle":"나의 로또 번호표","pngCount":"총 {count}개","quantityError":"1부터 {max}까지의 정수를 입력해 주세요.","lookupError":"회차는 1부터 {max}까지의 정수로 입력해 주세요."}</script>
-<script src="/lotto.js?v=a07881769bd0" defer></script>
+<script id="site-copy" type="application/json">{"bonus":"보너스","brand":"로또픽","generate":"번호 1개 뽑기","more":"더보기","zero":"0개","quantityOne":"{count}개","quantityMany":"{count}개","generateMany":"번호 {count}개 뽑기","generateInvalid":"번호 뽑기","generated":"번호 {count}개를 뽑았어요.","cleared":"뽑은 번호를 모두 지웠어요.","kakaoSave":"카카오톡에서는 엑셀이나 PNG로 저장할 수 없어요. 저장하려면 크롬이나 사파리에서 이 페이지를 열어 주세요.","saveError":"파일을 만들지 못했어요. 저장 버튼을 다시 눌러 주세요.","fileName":"로또픽_번호표_{count}개_{date}","drawNumber":"제{round}회","dateDrawn":"{date} (토)","dateScheduled":"{date} (토) 예정","prizeAmount":"한 줄당 {amount}원 · 1등 {winners}건","scheduled":"토요일 오후 8시 35분경 추첨해요.","loading":"당첨번호를 확인하고 있어요.","pending":"결과가 올라올 때까지 1분마다 확인해요.","resultError":"결과를 불러오지 못했어요.","retry":"다시 조회","thisWeek":"이번 주","lastWeek":"지난주","twoWeeksAgo":"지지난주","sheetTitle":"로또픽  |  나의 로또 번호표","sheetName":"로또픽 번호표","sheetColumn":"번호 {index}","sheetSummary":"총 {count}개   ·   최근에 뽑은 순   ·   {date} 저장","pngTitle":"나의 로또 번호표","pngCount":"총 {count}개","quantityError":"1부터 {max}까지의 정수를 입력해 주세요.","lookupError":"회차는 1부터 {max}까지의 정수로 입력해 주세요.","snapshots":[{"round":1253,"date":"2026-12-05","numbers":[6,12,16,20,32,41],"bonus":18,"prize":1681434985,"winners":16},{"round":1254,"date":"2026-12-12","numbers":[24,33,36,39,41,43],"bonus":23,"prize":1465062394,"winners":20},{"round":1255,"date":"2026-12-19","numbers":[4,14,16,23,31,45],"bonus":27,"prize":2038660849,"winners":14}]}</script>
+<script src="/lotto.js?v=dc4070fe2543" defer></script>
 <script src="/app.js?v=33b0bbc7753f" defer></script>
-<script src="/results.js?v=b5b91c2d1522" defer></script>
+<script src="/results.js?v=2e631bf620f9" defer></script>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <defs>
       <symbol id="i-clover" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M15.5 14C12 13 6.8 11.2 7 6.8c.2-3.4 4.5-4.4 6.3-2.5 1.4-3.2 5.9-3.1 6.8.6 1 4.1-2.1 7.5-4.6 9.1Zm2 1c1-3.4 3.1-8.2 7.1-8.3 3.8 0 5.1 4.3 2.8 6.8 3.5 1.1 3.6 5.6.4 6.8-4.1 1.4-7.8-2-10.3-5.3Zm-.7 2.5c3.3.9 8 3.4 8.1 7.4.1 3.6-4.1 5.1-6.6 2.7-1.1 3.4-5.5 3.4-6.9.2-1.4-3.6 2.5-7.9 5.4-10.3Zm-2.8-1c-.7 3.2-3.4 8.4-7.2 8.5-3.7.1-5-4.2-2.7-6.6-3.2-1.3-3.5-5.5-.1-6.8 3.7-1.5 7.9 2.4 10 4.9Z"/></symbol>
@@ -110,4 +114,15 @@
 <h3>자주 묻는 질문</h3><details><summary>로또 번호는 어떻게 뽑나요?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>개수를 정하고 뽑기 버튼을 누르세요. 한 줄마다 1부터 45까지의 숫자 중 6개를 무작위로 뽑아 작은 순서대로 보여 드려요.</p></details>
 <details><summary>같은 숫자가 두 번 나올 수 있나요?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>한 줄 안에서는 숫자가 겹치지 않아요. 다른 줄에는 같은 숫자나 조합이 다시 나올 수 있어요.</p></details>
 <details><summary>20개를 넘게 뽑으면 어떻게 되나요?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>최근에 뽑은 20개만 남고 가장 오래된 조합부터 사라져요. 보관할 번호는 더 뽑기 전에 저장해 주세요.</p></details></section>
-<noscript>번호를 뽑거나 당첨번호를 조회하려면 자바스크립트를 켜 주세요.</noscript></main><div class="notice" role="status" id="notice"></div></body></html>
+<noscript>번호를 뽑거나 당첨번호를 조회하려면 자바스크립트를 켜 주세요.</noscript></main>
+<div class="notice" role="status" id="notice"></div>
+<script>
+  const skip = document.querySelector("button.skip");
+  skip.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
+</script>
+</body></html>
