@@ -32,6 +32,25 @@ const googleAnalytics = `<script>
   }
 </script>`;
 const symbols = template("symbols"), picker = template("picker"), hero = template("hero");
+const resultKeys = [
+  "drawNumber", "dateDrawn", "dateScheduled", "prizeAmount", "prizeAmountOne",
+  "scheduled", "loading", "pending", "resultError", "retry", "thisWeek", "lastWeek",
+  "twoWeeksAgo", "lookupError"
+];
+
+function clientCopy(labels, messages, isGenerator) {
+  const {bonus, brand, generate, more, zero} = labels;
+  if (isGenerator) return {bonus, brand, generate, more, zero, ...messages};
+  const copy = {bonus};
+  for (const key of resultKeys) copy[key] = messages[key];
+  return copy;
+}
+
+function usedSymbols(html) {
+  return symbols.replace(/^[ \t]*<symbol id="([^"]+)"[^>]*>[\s\S]*?<\/symbol>\n?/gm,
+    (symbol, id) => html.includes(`href="#${id}"`) ? symbol : "");
+}
+
 const render = (html, copy) => html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
   if (!(key in copy)) throw new Error("Missing translation: " + key);
   return esc(copy[key]);
@@ -78,21 +97,22 @@ ${verify ? `<meta name="google-site-verification" content="${esc(verify)}">` : "
 <link rel="alternate" type="application/rss+xml" title="${esc(rss.title)}" href="/rss.xml">
 <link rel="icon" href="/assets/clover.svg" type="image/svg+xml"><link rel="stylesheet" href="${assetUrl("style.css")}">
 <script type="application/ld+json">${scriptJson(schema)}</script>
-<script id="site-copy" type="application/json">${scriptJson({...l, ...messages[lang]})}</script>
+<script id="site-copy" type="application/json">${scriptJson(clientCopy(l, messages[lang], isGenerator))}</script>
 ${scripts.map(s=>`<script src="${assetUrl(s + ".js")}" defer></script>`).join("\n")}
-</head><body>${symbols}
-<a class="skip" href="#main">${esc(l.skip)}</a>
+</head><body>
+<button type="button" class="skip" hidden>${esc(l.skip)}</button>
+<noscript><a class="skip" href="#main">${esc(l.skip)}</a></noscript>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="${pathFor(lang,pages.generator)}"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-clover"/></svg></span>${esc(l.brand)}</a>
 <nav class="tool-links" aria-label="${esc(l.toolsNav)}">${nav}</nav>
 <a class="language" lang="${other}" hreflang="${other}" href="${pathFor(other,page)}">${other === "en" ? "English" : "한국어"}</a></div></header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
 ${isGenerator ? "" : `<header class="page-intro"><h1>${esc(c.heading)}</h1>${lookup}</header>`}
 ${render(hero,l)}
 ${isGenerator ? render(picker,{...l,genTitle:c.heading}) : archive}
 <section class="guide"><h2>${esc(c.guide)}</h2><p>${esc(c.usage)}</p>
 <h3>${esc(l.faq)}</h3>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><p>${esc(a)}</p></details>`).join("\n")}</section>
 <noscript>${esc(l.fallback)}</noscript></main><div class="notice" role="status" id="notice"></div></body></html>\n`;
-      files.set(path + "index.html", html);
+      files.set(path + "index.html", html.replace("<body>", () => "<body>" + usedSymbols(html)));
       urls.push(url);
     }
   }

@@ -28,7 +28,7 @@ a { color: inherit; text-decoration: none; text-underline-offset: .2em }
 [hidden] { display: none !important }
 .symbols { width: 0; height: 0; position: absolute; overflow: hidden }
 .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block }
-.skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: 10px; z-index: 5 }
+.skip { position: absolute; left: 1rem; top: -8rem; background: white; border: 0; padding: 10px; z-index: 5 }
 .skip:focus { top: 8px }
 .wrap { width: min(960px, calc(100% - 48px)); margin-inline: auto }
 main.wrap { padding-block: 20px 40px }
@@ -56,16 +56,19 @@ main.wrap { padding-block: 20px 40px }
 .hero-kicker { font-weight: 700; font-size: .78rem; letter-spacing: .12em; color: #e3dcff }
 .round-line { gap: 6px 14px; margin: 2px 0 10px }
 .round-line h2 { font-size: clamp(1.1rem, 2.6vw, 1.4rem) }
-.round-select { position: relative; max-width: 100%; min-width: 0 }
+.round-select { position: relative; max-width: 100%; min-width: min(100%, 10rem) }
+.round-select:lang(en) { min-width: min(100%, 14rem) }
 .round-select select { display: block; width: 100%; appearance: none; border: 1px solid #ffffff99; background: #ffffff14; border-radius: 8px; padding: 5px 28px 5px 10px; min-height: 44px; font-size: .9rem; font-weight: 600 }
 .round-select :is(option,optgroup) { color: var(--ink); background: white }
 .round-select .icon { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 14px; pointer-events: none }
 .ball { display: grid; place-items: center; border-radius: 50%; background: var(--ball); color: var(--ball-ink); font-weight: 700; line-height: 1; aspect-ratio: 1; font-variant-numeric: tabular-nums }
+#draw-detail, .win-balls { min-height: 42px }
 .win-balls { gap: 8px; flex-wrap: nowrap; container-type: inline-size }
 .win-balls .ball { width: min(42px, 11cqi); font-size: clamp(.86rem, 5cqi, 1.13rem); flex: none }
 .bonus-caption { font-size: .82rem }
 .plus { font-size: 1.1rem }
 .draw-meta { gap: 0 16px; font-size: .875rem; color: #faf8ff; margin-top: 6px; min-height: 44px }
+#draw-date:empty { min-height: 1.5em }
 .draw-meta a, #prize summary { min-height: 44px; align-content: center }
 .draw-meta a { gap: 4px; text-decoration: underline }
 .draw-meta .icon { width: 14px; height: 14px }
@@ -114,7 +117,8 @@ main.wrap { padding-block: 20px 40px }
 .exports { gap: 8px; flex-wrap: wrap }
 .exports :is(a,button), #more { justify-content: center; gap: 6px; min-height: 44px; background: white; padding: 8px 12px; border: 1px solid var(--control); border-radius: 8px; font-size: .9rem; font-weight: 600 }
 .exports .icon { width: 17px; height: 17px }
-#xlsx[href] .icon { color: #187245 }
+#xlsx[aria-disabled=false] .icon { color: #187245 }
+.exports a[aria-busy=true] { cursor: progress; background: var(--soft) }
 .exports :is(button:disabled,a[aria-disabled=true]) { color: #726b80; background: #f9f9fc; border-color: var(--line) }
 .exports :is(button:enabled,a[aria-disabled=false]):hover, #more:hover { background: var(--soft) }
 #kakao-save-notice { margin-block: 12px }

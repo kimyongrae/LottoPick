@@ -82,62 +82,58 @@
     el("kakao-save-notice").hidden = false;
   }
   const formats = kakao ? [] : ["xlsx", "png"];
-  const downloadLinks = new Map();
+  function refreshExports() {
+    for (const format of formats) {
+      const link = el(format);
+      if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
+      link.removeAttribute("href");
+      link.removeAttribute("download");
+      link.removeAttribute("aria-busy");
+      link.setAttribute("aria-disabled", String(!records.length));
+      link.tabIndex = records.length ? 0 : -1;
+    }
+  }
 
-  async function prepareFile(format, snapshot) {
-    const link = downloadLinks.get(format);
+  async function download(format) {
+    const link = el(format);
+    if (!records.length || link.hasAttribute("aria-busy")) return;
+
+    const snapshot = records;
+    link.setAttribute("aria-busy", "true");
     try {
-      await import("/export.js?v=4");
-      if (format === "xlsx") await import("/assets/fflate.min.js?v=1");
+      const modules = [import("/export.js?v=4")];
+      if (format === "xlsx") modules.push(import("/assets/fflate.min.js?v=1"));
+      await Promise.all(modules);
       if (records !== snapshot) return;
       const at = Date.now();
       const blob = format === "png" ? await TicketExport.png(snapshot) : TicketExport.workbook(snapshot, at);
       if (records !== snapshot) return;
-      const url = URL.createObjectURL(blob);
-      const stamp = Lotto.stamp(at).replace(/\D/g, "");
-      const name = Lotto.text(copy.fileName, {count:snapshot.length, date:stamp}) + "." + format;
-      link.setAttribute("aria-disabled", "false");
-      link.tabIndex = 0;
-      link.download = name;
-      link.href = url;
-    } catch {
-      if (records !== snapshot) return;
-      link.dataset.retry = "true";
-      link.setAttribute("aria-disabled", "false");
-      link.tabIndex = 0;
-      announce(copy.saveError);
-    }
-  }
 
-  function refreshExports() {
-    for (const format of formats) {
-      const link = downloadLinks.get(format);
-      if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
-      delete link.dataset.retry;
-      link.removeAttribute("href");
-      link.setAttribute("aria-disabled", "true");
-      link.tabIndex = -1;
-      if (records.length) prepareFile(format, records);
+      const stamp = Lotto.stamp(at).replace(/\D/g, "");
+      link.download = Lotto.text(copy.fileName, {count:snapshot.length, date:stamp}) + "." + format;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+    } catch {
+      if (records === snapshot) announce(copy.saveError);
+    } finally {
+      if (records === snapshot) link.removeAttribute("aria-busy");
     }
   }
 
   for (const format of formats) {
-    let link = el(format);
-    if (link.tagName === "BUTTON") {
-      const anchor = document.createElement("a");
-      anchor.id = format;
-      anchor.append(...link.childNodes);
-      link.replaceWith(anchor);
-      link = anchor;
-    }
-    downloadLinks.set(format, link);
-    function retry() {
-      if (!link.dataset.retry || !records.length) return;
-      delete link.dataset.retry;
-      prepareFile(format, records);
-    }
-    link.addEventListener("click", retry);
-    link.addEventListener("keydown", event => { if (event.key === "Enter") retry(); });
+    const link = el(format);
+    // After the first save, the browser can reuse the prepared file directly.
+    link.addEventListener("click", event => {
+      if (link.hasAttribute("href")) return;
+      event.preventDefault();
+      download(format);
+    });
+    link.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !link.hasAttribute("href")) {
+        event.preventDefault();
+        download(format);
+      }
+    });
   }
   refreshExports();
   renderRows();

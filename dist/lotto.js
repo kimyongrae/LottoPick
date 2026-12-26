@@ -101,7 +101,8 @@ const Lotto = (() => {
   }
   const letter = index => String.fromCharCode(65 + index);
   const colorIndex = n => Math.floor((n - 1) / 10);
-  const copy = () => JSON.parse(document.getElementById("site-copy").textContent);
+  let pageCopy;
+  const copy = () => pageCopy ??= JSON.parse(document.getElementById("site-copy").textContent);
   const text = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
   return {copy, text, calendar, dateOf, snapshots, validResult, createBatch, fetchResult, stamp, sheetDate, drawDate, validateNumber, letter,
     color: n => colorNames[colorIndex(n)], colors: n => palette[colorIndex(n)]};

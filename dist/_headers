@@ -1,2 +1,17 @@
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+/style.css
+  Cache-Control: public, max-age=604800
+/lotto.js
+  Cache-Control: public, max-age=604800
+/results.js
+  Cache-Control: public, max-age=604800
+/app.js
+  Cache-Control: public, max-age=604800
+/export.js
+  Cache-Control: public, max-age=86400
+/assets/fflate.min.js
+  Cache-Control: public, max-age=604800
+/assets/clover.svg
+  Cache-Control: public, max-age=86400

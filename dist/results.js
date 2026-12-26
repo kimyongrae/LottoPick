@@ -2,6 +2,13 @@
 
 (() => {
   const el = id => document.getElementById(id);
+  const skip = document.querySelector(".skip");
+  skip.addEventListener("click", event => {
+    event.preventDefault();
+    el("main").focus({preventScroll:true});
+    el("main").scrollIntoView({block:"start"});
+  });
+  skip.hidden = false;
   const en = document.documentElement.lang === "en";
   const copy = Lotto.copy();
   const drawLabel = round => Lotto.text(copy.drawNumber, {round});
@@ -102,7 +109,8 @@
 
   function refreshCalendar(tick = false) {
     const cal = Lotto.calendar();
-    if (currentWeek !== cal.current || lastDue !== cal.latestDue) {
+    const changed = currentWeek !== cal.current || lastDue !== cal.latestDue;
+    if (changed) {
       currentWeek = cal.current; lastDue = cal.latestDue;
       if (el("lookup-round")) el("lookup-round").max = cal.current;
       const weeks = [copy.thisWeek, copy.lastWeek, copy.twoWeeksAgo];
@@ -110,7 +118,8 @@
       el("round-select").replaceChildren(...options);
       el("round-select").value = String(cal.latestDue);
     }
-    renderResult(); updateResult(Number(el("round-select").value), {tick});
+    if (changed || !tick) renderResult();
+    updateResult(Number(el("round-select").value), {tick});
   }
   const lookup = el("lookup");
   if (lookup) {
@@ -137,6 +146,9 @@
     if (event.target.closest(".retry")) updateResult(Number(el("round-select").value), {manual:true});
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCalendar(); });
+  window.addEventListener("storage", event => {
+    if (event.key === resultPrefix + el("round-select").value) renderResult();
+  });
   setInterval(() => { if (!document.hidden) refreshCalendar(true); }, minute);
   refreshCalendar();
 })();
