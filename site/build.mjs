@@ -18,6 +18,30 @@ const pathFor = (lang, page) => (lang === "ko" ? "/" : "/en/") + page.slug;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const template = name => readFileSync(join(root, "site", name + ".html"), "utf8");
 const scriptJson = value => JSON.stringify(value).replaceAll("<", "\\u003c");
+// URL fragments never reach the server. Only redirect known page names.
+function legacyPageLinks(lang, pages) {
+  const routes = {
+    generator: pathFor(lang, pages.generator),
+    results: pathFor(lang, pages.results),
+    check: pathFor(lang, pages.results),
+    en: pathFor("en", pages.generator),
+    "en/results": pathFor("en", pages.results),
+    "en/check": pathFor("en", pages.results)
+  };
+  return `<script>
+  function redirectPageFragment() {
+    const routes = ${scriptJson(routes)};
+    const key = location.hash.slice(1).replace(/^\\/|\\/$/g, "");
+    if (!Object.hasOwn(routes, key)) return;
+    const url = routes[key] + location.search;
+    if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
+    else location.replace(url);
+  }
+  window.addEventListener("hashchange", redirectPageFragment);
+  redirectPageFragment();
+</script>`;
+}
+
 const googleAnalytics = `<script>
   if (location.origin === ${scriptJson(origin)}) {
     window.dataLayer = window.dataLayer || [];
@@ -82,6 +106,7 @@ export function buildSite({labels, pages, messages, rss}) {
       const html = `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${legacyPageLinks(lang, pages)}
 ${googleAnalytics}
 ${adSenseScript}
 <title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}">

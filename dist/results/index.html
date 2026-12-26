@@ -2,6 +2,18 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+  function redirectPageFragment() {
+    const routes = {"generator":"/","results":"/results/","check":"/results/","en":"/en/","en/results":"/en/results/","en/check":"/en/results/"};
+    const key = location.hash.slice(1).replace(/^\/|\/$/g, "");
+    if (!Object.hasOwn(routes, key)) return;
+    const url = routes[key] + location.search;
+    if (routes[key] === location.pathname) history.replaceState(history.state, "", url);
+    else location.replace(url);
+  }
+  window.addEventListener("hashchange", redirectPageFragment);
+  redirectPageFragment();
+</script>
+<script>
   if (location.origin === "https://lottopick.dayrvia.com") {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
